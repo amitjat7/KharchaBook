@@ -30,11 +30,12 @@ jobs:
           cp -rf public/* www_build/ 2>/dev/null || true
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6 @capacitor-community/admob@6 --legacy-peer-deps
 
-      - name: Setup Capacitor Android
+      - name: Setup Capacitor Android & AdMob ID
         run: |
           npx cap init "KharchaBook" "com.mysathi.kharchabook" --web-dir=www_build
           npx cap add android
           npx cap sync android
+          sed -i 's|</application>|<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/></application>|g' android/app/src/main/AndroidManifest.xml
 
       - name: Build Debug APK
         run: |
@@ -53,4 +54,3 @@ jobs:
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/bundle/release/app-release.aab
-
