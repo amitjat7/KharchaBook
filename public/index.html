@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KharchaBook - Offline Hisab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <h1>KharchaBook 📒</h1>
+        <p class="subtitle">100% Offline • Safe & Fast</p>
+      </div>
+      <button id="exportCsvBtn" class="btn-outline">📥 Report</button>
+    </header>
+
+    <!-- Balance Cards (Cash vs UPI) -->
+    <section class="balance-grid">
+      <div class="card total-card">
+        <span>Total Balance</span>
+        <h2 id="totalBalance">₹0</h2>
+      </div>
+      <div class="card mini-card">
+        <span>💵 Cash</span>
+        <h3 id="cashBalance">₹0</h3>
+      </div>
+      <div class="card mini-card">
+        <span>📱 Online / UPI</span>
+        <h3 id="upiBalance">₹0</h3>
+      </div>
+    </section>
+
+    <!-- Monthly Budget Tracker -->
+    <section class="budget-box">
+      <div class="budget-top">
+        <span>Monthly Budget: <strong id="budgetText">₹0</strong></span>
+        <button id="setBudgetBtn" class="link-btn">Set Budget</button>
+      </div>
+      <div class="progress-bar">
+        <div id="budgetProgress" class="progress-fill"></div>
+      </div>
+      <p id="budgetAlertMsg" class="alert-text"></p>
+    </section>
+
+    <!-- Quick Add Entry Form -->
+    <section class="entry-form">
+      <div class="type-toggle">
+        <button type="button" id="btnExpense" class="toggle-btn active expense">➖ Kharch (Expense)</button>
+        <button type="button" id="btnIncome" class="toggle-btn income">➕ Aamdani (Income)</button>
+      </div>
+
+      <div class="input-row">
+        <input type="number" id="amountInput" placeholder="₹ Amount (e.g. 150)" inputmode="numeric" />
+        <select id="modeInput">
+          <option value="UPI">📱 UPI / Online</option>
+          <option value="Cash">💵 Cash</option>
+        </select>
+      </div>
+
+      <div class="input-row">
+        <select id="categoryInput">
+          <option value="🍔 Khana / Chai">🍔 Khana / Chai</option>
+          <option value="🛒 Kirana / Ration">🛒 Kirana / Ration</option>
+          <option value="⛽ Petrol / Travel">⛽ Petrol / Travel</option>
+          <option value="💡 Bill / Recharge">💡 Bill / Recharge</option>
+          <option value="💰 Salary / Business">💰 Salary / Business</option>
+          <option value="📦 Other">📦 Other</option>
+        </select>
+        <input type="text" id="noteInput" placeholder="Note (Optional)" />
+      </div>
+
+      <button id="saveEntryBtn" class="btn-primary">Save Entry ✔</button>
+    </section>
+
+    <!-- Recent Transactions List -->
+    <section class="history-section">
+      <div class="history-header">
+        <h3>Recent Hisab</h3>
+        <button id="clearAllBtn" class="link-btn danger">Clear</button>
+      </div>
+      <ul id="transactionList" class="tx-list"></ul>
+    </section>
+  </div>
+
+  <!-- AdMob Banner Space (Bottom) -->
+  <div id="ad-spacer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
