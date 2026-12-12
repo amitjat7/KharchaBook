@@ -24,15 +24,16 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Check Files & Install Capacitor
+      - name: Prepare Web Files & Install Capacitor
         run: |
-          ls -la
-          ls -la public || true
+          mkdir -p www_build
+          cp -f *.html *.css *.js www_build/ 2>/dev/null || true
+          cp -rf public/* www_build/ 2>/dev/null || true
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6 @capacitor-community/admob@6 --legacy-peer-deps
 
       - name: Setup Capacitor Android
         run: |
-          npx cap init "KharchaBook" "com.mysathi.kharchabook" --web-dir=public
+          npx cap init "KharchaBook" "com.mysathi.kharchabook" --web-dir=www_build
           npx cap add android
           npx cap sync android
 
