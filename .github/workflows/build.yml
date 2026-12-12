@@ -24,11 +24,11 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Dependencies & Obfuscate JS
+      - name: Check Files & Install Capacitor
         run: |
-          npm install --legacy-peer-deps
-          npm install -g javascript-obfuscator
-          javascript-obfuscator public/app.js --output public/app.js --self-defending true --disable-console-output true
+          ls -la
+          ls -la public || true
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6 @capacitor-community/admob@6 --legacy-peer-deps
 
       - name: Setup Capacitor Android
         run: |
