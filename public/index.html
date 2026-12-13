@@ -25,22 +25,29 @@
         </div>
       </div>
       <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-open-lang" aria-label="Change Language">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </button>
         <button type="button" class="icon-btn" id="btn-open-profile" aria-label="User Profile & Backup">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
         </button>
         <button type="button" class="icon-btn" id="btn-open-reminder" aria-label="Daily Reminder">
-          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
           <span class="dot-indicator hidden" id="reminder-active-dot"></span>
         </button>
-        <button type="button" class="icon-btn" id="btn-export-csv" aria-label="Export CSV">
+        <button type="button" class="icon-btn" id="btn-open-export" aria-label="Export CSV or PDF">
           <span class="btn-spinner hidden" id="spinner-export"></span>
-          <svg id="icon-export" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="icon-export" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -57,20 +64,20 @@
         <!-- Balance Overview Card -->
         <div class="balance-card">
           <div class="balance-top">
-            <span class="balance-label">Net Available Balance</span>
+            <span class="balance-label" data-i18n="net_balance">Net Available Balance</span>
             <span class="offline-pill">
-              <span class="status-dot"></span>100% Offline
+              <span class="status-dot"></span><span data-i18n="offline_badge">Offline</span>
             </span>
           </div>
           <div class="balance-amount" id="net-balance">₹0</div>
           <div class="balance-split">
             <div class="split-box">
-              <span class="split-title">Cash in Hand</span>
+              <span class="split-title" data-i18n="cash_hand">Cash in Hand</span>
               <span class="split-val" id="cash-balance">₹0</span>
             </div>
             <div class="split-divider"></div>
             <div class="split-box">
-              <span class="split-title">UPI / Bank</span>
+              <span class="split-title" data-i18n="upi_bank">UPI / Bank</span>
               <span class="split-val" id="upi-balance">₹0</span>
             </div>
           </div>
@@ -80,14 +87,14 @@
                 <polyline points="17 11 12 6 7 11"></polyline>
                 <line x1="12" y1="18" x2="12" y2="6"></line>
               </svg>
-              <span>In: <strong id="total-income">₹0</strong></span>
+              <span><span data-i18n="in_label">In</span>: <strong id="total-income">₹0</strong></span>
             </div>
             <div class="flow-item expense">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4">
                 <polyline points="7 13 12 18 17 13"></polyline>
                 <line x1="12" y1="6" x2="12" y2="18"></line>
               </svg>
-              <span>Out: <strong id="total-expense">₹0</strong></span>
+              <span><span data-i18n="out_label">Out</span>: <strong id="total-expense">₹0</strong></span>
             </div>
           </div>
         </div>
@@ -96,35 +103,35 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Monthly Expense Budget</h2>
+              <h2 class="card-title" data-i18n="monthly_budget">Monthly Expense Budget</h2>
               <p class="card-meta" id="budget-summary-text">Spent ₹0 of ₹0</p>
             </div>
-            <button type="button" class="btn-outline-sm" id="btn-open-budget">Set Limit</button>
+            <button type="button" class="btn-outline-sm" id="btn-open-budget" data-i18n="set_limit">Set Limit</button>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="budget-progress-bar" style="width: 0%;"></div>
           </div>
           <div class="budget-foot">
             <span id="budget-percent-label">0% used</span>
-            <span id="budget-alert-badge" class="badge-warn hidden">80%+ Limit Alert</span>
+            <span id="budget-alert-badge" class="badge-warn hidden">80%+ Alert</span>
           </div>
         </div>
 
         <!-- Quick Add Entry Form -->
         <div class="card">
           <div class="type-toggle" role="tablist">
-            <button type="button" class="type-btn active expense-mode" data-entry-type="expense" id="type-expense">Expense (-)</button>
-            <button type="button" class="type-btn income-mode" data-entry-type="income" id="type-income">Income (+)</button>
+            <button type="button" class="type-btn active expense-mode" data-entry-type="expense" id="type-expense" data-i18n="expense_btn">Expense (-)</button>
+            <button type="button" class="type-btn income-mode" data-entry-type="income" id="type-income" data-i18n="income_btn">Income (+)</button>
           </div>
 
           <form id="transaction-form" novalidate>
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="tx-amount">Amount (₹)</label>
+                <label for="tx-amount" data-i18n="amount_label">Amount (₹)</label>
                 <input type="number" id="tx-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" />
               </div>
               <div class="form-group">
-                <label for="tx-mode">Payment Mode</label>
+                <label for="tx-mode" data-i18n="payment_mode">Payment Mode</label>
                 <select id="tx-mode">
                   <option value="UPI">UPI / Online</option>
                   <option value="Cash">Cash</option>
@@ -142,7 +149,7 @@
 
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="tx-category">Category</label>
+                <label for="tx-category" data-i18n="category_label">Category</label>
                 <select id="tx-category">
                   <option value="Food & Tea">Food & Tea</option>
                   <option value="Groceries">Groceries</option>
@@ -156,26 +163,26 @@
                 </select>
               </div>
               <div class="form-group">
-                <label for="tx-date">Date</label>
+                <label for="tx-date" data-i18n="date_label">Date</label>
                 <input type="date" id="tx-date" />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="tx-note">Note (Optional)</label>
-              <input type="text" id="tx-note" maxlength="60" placeholder="e.g., Lunch, Auto fare, Hostel rent" />
+              <label for="tx-note" data-i18n="note_label">Note (Optional)</label>
+              <input type="text" id="tx-note" maxlength="60" placeholder="Lunch, Auto fare, Hostel rent..." />
             </div>
 
             <button type="button" class="btn-primary-full" id="btn-save-tx">
               <span class="btn-spinner hidden" id="spinner-save-tx"></span>
-              <span id="label-save-tx">Save Transaction</span>
+              <span id="label-save-tx" data-i18n="save_tx">Save Transaction</span>
             </button>
           </form>
         </div>
 
         <!-- Transaction History -->
         <div class="section-head">
-          <h2 class="section-title">Transaction History</h2>
+          <h2 class="section-title" data-i18n="tx_history">Transaction History</h2>
           <span class="count-pill" id="tx-count-pill">0</span>
         </div>
 
@@ -185,7 +192,7 @@
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="search" id="search-tx" placeholder="Search note or category..." />
+            <input type="search" id="search-tx" placeholder="Search..." />
           </div>
           <select id="filter-mode" aria-label="Filter by payment mode">
             <option value="ALL">All Modes</option>
@@ -207,54 +214,54 @@
       <section class="tab-view" id="tab-khata">
         <div class="khata-summary-grid">
           <div class="khata-stat lena">
-            <span class="stat-label">You Will Get (Lena)</span>
+            <span class="stat-label" data-i18n="lena_label">You Will Get (Lena)</span>
             <span class="stat-value" id="total-lena">₹0</span>
           </div>
           <div class="khata-stat dena">
-            <span class="stat-label">You Will Give (Dena)</span>
+            <span class="stat-label" data-i18n="dena_label">You Will Give (Dena)</span>
             <span class="stat-value" id="total-dena">₹0</span>
           </div>
         </div>
 
         <div class="card">
-          <h2 class="card-title" style="margin-bottom: 12px;">Add Udhar / Len-Den Entry</h2>
+          <h2 class="card-title" style="margin-bottom: 12px;" data-i18n="add_khata_title">Add Udhar / Len-Den Entry</h2>
           <form id="khata-form" novalidate>
             <div class="type-toggle" style="margin-bottom: 12px;">
-              <button type="button" class="type-btn active income-mode" data-khata-type="lena" id="khata-type-lena">Lena (To Receive)</button>
-              <button type="button" class="type-btn expense-mode" data-khata-type="dena" id="khata-type-dena">Dena (To Pay)</button>
+              <button type="button" class="type-btn active income-mode" data-khata-type="lena" id="khata-type-lena" data-i18n="lena_btn">Lena (To Receive)</button>
+              <button type="button" class="type-btn expense-mode" data-khata-type="dena" id="khata-type-dena" data-i18n="dena_btn">Dena (To Pay)</button>
             </div>
 
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="khata-person">Person Name</label>
+                <label for="khata-person" data-i18n="person_name">Person Name</label>
                 <input type="text" id="khata-person" maxlength="40" placeholder="Enter name" />
               </div>
               <div class="form-group">
-                <label for="khata-amount">Amount (₹)</label>
+                <label for="khata-amount" data-i18n="amount_label">Amount (₹)</label>
                 <input type="number" id="khata-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" />
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="form-group">
-                <label for="khata-date">Date</label>
+                <label for="khata-date" data-i18n="date_label">Date</label>
                 <input type="date" id="khata-date" />
               </div>
               <div class="form-group">
-                <label for="khata-note">Reason / Note</label>
-                <input type="text" id="khata-note" maxlength="50" placeholder="e.g., Mess bill, Ticket" />
+                <label for="khata-note" data-i18n="reason_note">Reason / Note</label>
+                <input type="text" id="khata-note" maxlength="50" placeholder="Mess bill, Ticket..." />
               </div>
             </div>
 
             <button type="button" class="btn-primary-full" id="btn-save-khata">
               <span class="btn-spinner hidden" id="spinner-save-khata"></span>
-              <span>Save Khata Entry</span>
+              <span data-i18n="save_khata">Save Khata Entry</span>
             </button>
           </form>
         </div>
 
         <div class="section-head">
-          <h2 class="section-title">Pending Khata Records</h2>
+          <h2 class="section-title" data-i18n="pending_khata">Pending Khata Records</h2>
           <span class="count-pill" id="khata-count-pill">0</span>
         </div>
         <div id="khata-list" class="item-list"></div>
@@ -265,7 +272,7 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h2 class="card-title">Category-wise Spending</h2>
+              <h2 class="card-title" data-i18n="cat_spending">Category-wise Spending</h2>
               <p class="card-meta" id="insights-subtitle">Current month expense breakdown</p>
             </div>
             <span class="badge-neutral" id="insights-total-badge">₹0</span>
@@ -274,17 +281,17 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title" style="margin-bottom: 10px;">Payment Mode Ratio</h2>
+          <h2 class="card-title" style="margin-bottom: 10px;" data-i18n="payment_ratio">Payment Mode Ratio</h2>
           <div class="mode-stats-wrap" id="mode-ratio-wrap">
             <div class="mode-stat-row">
-              <span>UPI / Digital Spend</span>
+              <span data-i18n="upi_spend">UPI / Digital Spend</span>
               <strong id="insight-upi-spend">₹0 (0%)</strong>
             </div>
             <div class="progress-track">
               <div class="progress-fill upi-bar" id="insight-upi-bar" style="width: 0%;"></div>
             </div>
             <div class="mode-stat-row" style="margin-top: 12px;">
-              <span>Cash Spend</span>
+              <span data-i18n="cash_spend">Cash Spend</span>
               <strong id="insight-cash-spend">₹0 (0%)</strong>
             </div>
             <div class="progress-track">
@@ -303,7 +310,7 @@
           <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
           <polyline points="9 22 9 12 15 12 15 22"></polyline>
         </svg>
-        <span>Ledger</span>
+        <span data-i18n="nav_ledger">Ledger</span>
       </button>
       <button type="button" class="nav-btn" data-target="tab-khata">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -312,7 +319,7 @@
           <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
           <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
         </svg>
-        <span>Udhar Khata</span>
+        <span data-i18n="nav_khata">Udhar Khata</span>
       </button>
       <button type="button" class="nav-btn" data-target="tab-insights">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
@@ -320,16 +327,70 @@
           <line x1="12" y1="20" x2="12" y2="4"></line>
           <line x1="6" y1="20" x2="6" y2="14"></line>
         </svg>
-        <span>Insights</span>
+        <span data-i18n="nav_insights">Insights</span>
       </button>
     </nav>
   </div>
 
-  <!-- MODAL: User Profile & Offline Backup -->
+  <!-- MODAL: Language Selector (Auto-opens on first launch & via header) -->
+  <div class="modal-backdrop hidden" id="modal-language" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="choose_lang_title">Choose App Language</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-language" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-note" data-i18n="choose_lang_sub">Select your preferred language. Menus, buttons, and offline notifications will appear in this language.</p>
+      <div class="lang-grid" id="language-options-grid">
+        <button type="button" class="lang-option-btn" data-lang="en">English (India)</button>
+        <button type="button" class="lang-option-btn" data-lang="hi">हिंदी (Hindi)</button>
+        <button type="button" class="lang-option-btn" data-lang="bn">বাংলা (Bengali)</button>
+        <button type="button" class="lang-option-btn" data-lang="mr">मराठी (Marathi)</button>
+        <button type="button" class="lang-option-btn" data-lang="te">తెలుగు (Telugu)</button>
+        <button type="button" class="lang-option-btn" data-lang="ta">தமிழ் (Tamil)</button>
+        <button type="button" class="lang-option-btn" data-lang="gu">ગુજરાતી (Gujarati)</button>
+        <button type="button" class="lang-option-btn" data-lang="kn">ಕನ್ನಡ (Kannada)</button>
+        <button type="button" class="lang-option-btn" data-lang="ml">മലയാളം (Malayalam)</button>
+        <button type="button" class="lang-option-btn" data-lang="pa">ਪੰਜਾਬੀ (Punjabi)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Export Statement (CSV / PDF) -->
+  <div class="modal-backdrop hidden" id="modal-export" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="export_title">Export Ledger Statement</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-export" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <p class="modal-note" data-i18n="export_sub">Saves directly to Documents/KharchaBook and opens Share/Save options.</p>
+      <div class="export-choice-col">
+        <button type="button" class="btn-primary-full" id="btn-export-pdf">
+          <span class="btn-spinner hidden" id="spinner-pdf"></span>
+          <span data-i18n="export_pdf_btn">Export PDF Statement (.pdf)</span>
+        </button>
+        <button type="button" class="btn-secondary" id="btn-export-csv" style="width:100%;">
+          <span class="btn-spinner hidden" id="spinner-csv"></span>
+          <span data-i18n="export_csv_btn">Export Excel / CSV (.csv)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: User Profile & Full Offline Backup/Restore -->
   <div class="modal-backdrop hidden" id="modal-profile" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>User Profile & Offline Backup</h3>
+        <h3 data-i18n="profile_title">Account & Offline Backup</h3>
         <button type="button" class="modal-close" data-close-modal="modal-profile" aria-label="Close">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -338,11 +399,11 @@
         </button>
       </div>
       <div class="form-group">
-        <label for="input-user-name">Your Name (Used in Offline Notifications)</label>
-        <input type="text" id="input-user-name" maxlength="30" placeholder="e.g., Amit" />
+        <label for="input-user-name" data-i18n="your_name">Your Name (For Offline Notifications)</label>
+        <input type="text" id="input-user-name" maxlength="30" placeholder="Enter your name" />
       </div>
       <div class="form-group">
-        <label for="input-user-role">Account Mode</label>
+        <label for="input-user-role" data-i18n="account_mode">Account Mode</label>
         <select id="input-user-role">
           <option value="Personal">Personal / Family</option>
           <option value="Student">Student / Hostel</option>
@@ -350,24 +411,29 @@
         </select>
       </div>
       <div class="form-group" style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
-        <label for="toggle-instant-notif" style="margin:0;">Instant Activity Notifications</label>
+        <label for="toggle-instant-notif" style="margin:0;" data-i18n="instant_alerts">Instant Activity Notifications</label>
         <input type="checkbox" id="toggle-instant-notif" style="width:20px; height:20px;" checked />
       </div>
 
       <div class="backup-section">
-        <span class="backup-label">Offline Data Backup & Restore (JSON)</span>
+        <span class="backup-label" data-i18n="backup_heading">Full Account Backup & Restore (Works After Reinstall)</span>
         <div class="backup-btn-row">
-          <button type="button" class="btn-outline-sm" id="btn-backup-json" style="flex:1;">Download Backup</button>
-          <button type="button" class="btn-outline-sm" id="btn-restore-trigger" style="flex:1;">Restore Backup</button>
-          <input type="file" id="input-restore-file" accept=".json,application/json" class="hidden" />
+          <button type="button" class="btn-outline-sm" id="btn-backup-json" style="flex:1;">
+            <span data-i18n="download_backup">Save Backup</span>
+          </button>
+          <button type="button" class="btn-outline-sm" id="btn-restore-trigger" style="flex:1;">
+            <span data-i18n="restore_backup">Restore File</span>
+          </button>
+          <input type="file" id="input-restore-file" accept="*/*" class="hidden" />
         </div>
+        <p class="backup-hint" data-i18n="backup_hint">Saves to Documents/KharchaBook & Share menu. Select that .json file anytime to restore all records.</p>
       </div>
 
       <div class="modal-actions" style="margin-top: 14px;">
-        <button type="button" class="btn-secondary" data-close-modal="modal-profile">Close</button>
+        <button type="button" class="btn-secondary" data-close-modal="modal-profile" data-i18n="close_btn">Close</button>
         <button type="button" class="btn-primary" id="btn-save-profile">
           <span class="btn-spinner hidden" id="spinner-save-profile"></span>
-          <span>Save Profile</span>
+          <span data-i18n="save_profile">Save Profile</span>
         </button>
       </div>
     </div>
@@ -377,7 +443,7 @@
   <div class="modal-backdrop hidden" id="modal-budget" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Set Monthly Expense Budget</h3>
+        <h3 data-i18n="budget_modal_title">Set Monthly Expense Budget</h3>
         <button type="button" class="modal-close" data-close-modal="modal-budget" aria-label="Close">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -386,14 +452,14 @@
         </button>
       </div>
       <div class="form-group">
-        <label for="input-budget-limit">Monthly Limit (₹)</label>
-        <input type="number" id="input-budget-limit" inputmode="decimal" min="0" step="100" placeholder="e.g., 10000" />
+        <label for="input-budget-limit" data-i18n="monthly_limit_label">Monthly Limit (₹)</label>
+        <input type="number" id="input-budget-limit" inputmode="decimal" min="0" step="100" placeholder="10000" />
       </div>
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" data-close-modal="modal-budget">Cancel</button>
+        <button type="button" class="btn-secondary" data-close-modal="modal-budget" data-i18n="cancel_btn">Cancel</button>
         <button type="button" class="btn-primary" id="btn-save-budget">
           <span class="btn-spinner hidden" id="spinner-save-budget"></span>
-          <span>Save Budget</span>
+          <span data-i18n="save_budget">Save Budget</span>
         </button>
       </div>
     </div>
@@ -403,7 +469,7 @@
   <div class="modal-backdrop hidden" id="modal-reminder" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Exact Daily Offline Reminder</h3>
+        <h3 data-i18n="reminder_modal_title">Exact Daily Offline Reminder</h3>
         <button type="button" class="modal-close" data-close-modal="modal-reminder" aria-label="Close">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -412,15 +478,15 @@
         </button>
       </div>
       <div class="form-group">
-        <label for="input-reminder-time">Reminder Time (24-Hour / Local Time)</label>
+        <label for="input-reminder-time" data-i18n="reminder_time_label">Reminder Time (Daily)</label>
         <input type="time" id="input-reminder-time" value="21:00" />
       </div>
       <p class="modal-note" id="reminder-status-note">Triggers exact offline system notification daily at your chosen time.</p>
       <div class="modal-actions">
-        <button type="button" class="btn-danger-outline" id="btn-disable-reminder">Turn Off</button>
+        <button type="button" class="btn-danger-outline" id="btn-disable-reminder" data-i18n="turn_off_btn">Turn Off</button>
         <button type="button" class="btn-primary" id="btn-save-reminder">
           <span class="btn-spinner hidden" id="spinner-save-reminder"></span>
-          <span>Set Reminder</span>
+          <span data-i18n="set_reminder_btn">Set Reminder</span>
         </button>
       </div>
     </div>
@@ -434,8 +500,8 @@
       </div>
       <p class="confirm-msg" id="confirm-message">Are you sure you want to proceed?</p>
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="btn-confirm-cancel">Cancel</button>
-        <button type="button" class="btn-danger" id="btn-confirm-ok">Confirm</button>
+        <button type="button" class="btn-secondary" id="btn-confirm-cancel" data-i18n="cancel_btn">Cancel</button>
+        <button type="button" class="btn-danger" id="btn-confirm-ok" data-i18n="confirm_btn">Confirm</button>
       </div>
     </div>
   </div>
