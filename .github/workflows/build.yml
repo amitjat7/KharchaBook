@@ -32,9 +32,21 @@ jobs:
           npx cap init "KharchaBook Pro" "com.kharchabook.pro" --web-dir=public
           npx cap add android
 
+      - name: Configure Universal Android SDK Versions (Android 6.0 to Latest)
+        run: |
+          python3 -c '
+          with open("android/variables.gradle", "r") as f:
+              v = f.read()
+          import re
+          v = re.sub(r"minSdkVersion\s*=\s*\d+", "minSdkVersion = 23", v)
+          v = re.sub(r"compileSdkVersion\s*=\s*\d+", "compileSdkVersion = 35", v)
+          v = re.sub(r"targetSdkVersion\s*=\s*\d+", "targetSdkVersion = 35", v)
+          with open("android/variables.gradle", "w") as f:
+              f.write(v)
+          '
+
       - name: Configure AndroidManifest Permissions & AdMob Test App ID
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
           python3 -c '
           with open("android/app/src/main/AndroidManifest.xml", "r") as f:
               content = f.read()
@@ -43,6 +55,9 @@ jobs:
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
               <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+              <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+              <uses-permission android:name="android.permission.VIBRATE" />
           """
           if "android.permission.POST_NOTIFICATIONS" not in content:
               content = content.replace("<application", perms + "\n    <application", 1)
