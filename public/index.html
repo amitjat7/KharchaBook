@@ -1,93 +1,246 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>KharchaBook - Offline Hisab</title>
+  <title>KharchaBook Pro</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-container">
-    <!-- Header -->
-    <header class="header">
-      <div>
-        <h1>KharchaBook 📒</h1>
-        <p class="subtitle">100% Offline • Safe & Fast</p>
+  <div class="app-shell">
+    <!-- Top App Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+          </svg>
+        </div>
+        <div>
+          <h1>KharchaBook</h1>
+          <span class="status-pill"><i class="dot"></i> Offline Secure</span>
+        </div>
       </div>
-      <button id="exportCsvBtn" class="btn-outline">📥 Report</button>
+      <div class="topbar-actions">
+        <button id="reminderSettingsBtn" class="icon-btn" title="Reminder Settings">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <button id="exportReportBtn" class="btn-secondary-sm" data-loading="Exporting...">
+          <span class="btn-text">Export</span>
+          <span class="spinner"></span>
+        </button>
+      </div>
     </header>
 
-    <!-- Balance Cards (Cash vs UPI) -->
-    <section class="balance-grid">
-      <div class="card total-card">
-        <span>Total Balance</span>
-        <h2 id="totalBalance">₹0</h2>
-      </div>
-      <div class="card mini-card">
-        <span>💵 Cash</span>
-        <h3 id="cashBalance">₹0</h3>
-      </div>
-      <div class="card mini-card">
-        <span>📱 Online / UPI</span>
-        <h3 id="upiBalance">₹0</h3>
-      </div>
-    </section>
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="dashboard">Overview</button>
+      <button class="nav-tab" data-tab="udhar">Udhar / Len-Den</button>
+      <button class="nav-tab" data-tab="analytics">Insights</button>
+    </nav>
 
-    <!-- Monthly Budget Tracker -->
-    <section class="budget-box">
-      <div class="budget-top">
-        <span>Monthly Budget: <strong id="budgetText">₹0</strong></span>
-        <button id="setBudgetBtn" class="link-btn">Set Budget</button>
-      </div>
-      <div class="progress-bar">
-        <div id="budgetProgress" class="progress-fill"></div>
-      </div>
-      <p id="budgetAlertMsg" class="alert-text"></p>
-    </section>
+    <!-- TAB 1: DASHBOARD / OVERVIEW -->
+    <main id="tab-dashboard" class="tab-content active">
+      <!-- Balance Summary Card -->
+      <section class="hero-card">
+        <div class="hero-top">
+          <span class="hero-label">Net Available Balance</span>
+          <span id="monthSummaryBadge" class="hero-badge">This Month</span>
+        </div>
+        <h2 id="totalBalance" class="hero-amount">₹0</h2>
+        <div class="split-row">
+          <div class="split-item">
+            <span class="split-label">Cash in Hand</span>
+            <strong id="cashBalance">₹0</strong>
+          </div>
+          <div class="divider-v"></div>
+          <div class="split-item">
+            <span class="split-label">Bank / UPI</span>
+            <strong id="upiBalance">₹0</strong>
+          </div>
+          <div class="divider-v"></div>
+          <div class="split-item">
+            <span class="split-label">Month Spent</span>
+            <strong id="monthExpenseTotal" class="text-danger-light">₹0</strong>
+          </div>
+        </div>
+      </section>
 
-    <!-- Quick Add Entry Form -->
-    <section class="entry-form">
-      <div class="type-toggle">
-        <button type="button" id="btnExpense" class="toggle-btn active expense">➖ Kharch (Expense)</button>
-        <button type="button" id="btnIncome" class="toggle-btn income">➕ Aamdani (Income)</button>
+      <!-- Monthly Budget Card -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <div>
+            <span class="panel-title">Monthly Spending Limit</span>
+            <div class="budget-numbers">
+              <strong id="spentOfBudget">₹0</strong> <span class="muted">of</span> <strong id="budgetText">Not Set</strong>
+            </div>
+          </div>
+          <button id="openBudgetModalBtn" class="btn-link">Configure</button>
+        </div>
+        <div class="progress-track">
+          <div id="budgetProgress" class="progress-bar-fill"></div>
+        </div>
+        <div id="budgetWarningBanner" class="inline-banner hidden"></div>
+      </section>
+
+      <!-- Quick Transaction Entry -->
+      <section class="panel-card">
+        <div class="segmented-control">
+          <button type="button" id="btnExpense" class="seg-btn active expense">Expense (-)</button>
+          <button type="button" id="btnIncome" class="seg-btn income">Income (+)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Amount (INR)</label>
+            <input type="number" id="amountInput" placeholder="0.00" inputmode="decimal" />
+          </div>
+          <div class="input-group">
+            <label>Payment Mode</label>
+            <select id="modeInput">
+              <option value="UPI">UPI / Online</option>
+              <option value="Cash">Cash</option>
+              <option value="Card">Debit / Credit Card</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Category</label>
+            <select id="categoryInput">
+              <option value="Food & Dining">Food & Dining</option>
+              <option value="Groceries & Ration">Groceries & Ration</option>
+              <option value="Fuel & Travel">Fuel & Travel</option>
+              <option value="Bills & Recharge">Bills & Recharge</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Medical & Health">Medical & Health</option>
+              <option value="Rent & EMI">Rent & EMI</option>
+              <option value="Salary & Business">Salary & Business</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Description / Note</label>
+            <input type="text" id="noteInput" placeholder="e.g. Milk, Petrol, Lunch" />
+          </div>
+        </div>
+
+        <button id="saveEntryBtn" class="btn-primary">
+          <span class="btn-text">Record Transaction</span>
+          <span class="spinner"></span>
+        </button>
+      </section>
+
+      <!-- Search & Filter Bar -->
+      <section class="history-wrapper">
+        <div class="section-header">
+          <h3>Transaction History</h3>
+          <button id="clearAllBtn" class="btn-link text-danger">Reset All</button>
+        </div>
+
+        <div class="filter-bar">
+          <input type="text" id="searchInput" placeholder="Search note or category..." />
+          <select id="filterModeSelect">
+            <option value="ALL">All Modes</option>
+            <option value="UPI">UPI</option>
+            <option value="Cash">Cash</option>
+            <option value="Card">Card</option>
+          </select>
+        </div>
+
+        <ul id="transactionList" class="tx-list"></ul>
+        <div id="emptyTxState" class="empty-state hidden">
+          <p>No transactions recorded yet.</p>
+          <small>Add your first income or expense above.</small>
+        </div>
+      </section>
+    </main>
+
+    <!-- TAB 2: UDHAR / LEN-DEN LEDGER -->
+    <main id="tab-udhar" class="tab-content">
+      <div class="udhar-summary">
+        <div class="u-card receive">
+          <span>You Will Get (Lena)</span>
+          <strong id="totalToReceive">₹0</strong>
+        </div>
+        <div class="u-card give">
+          <span>You Will Give (Dena)</span>
+          <strong id="totalToGive">₹0</strong>
+        </div>
       </div>
 
-      <div class="input-row">
-        <input type="number" id="amountInput" placeholder="₹ Amount (e.g. 150)" inputmode="numeric" />
-        <select id="modeInput">
-          <option value="UPI">📱 UPI / Online</option>
-          <option value="Cash">💵 Cash</option>
-        </select>
-      </div>
+      <section class="panel-card">
+        <h4 class="card-subhead">Add Person Entry</h4>
+        <div class="segmented-control">
+          <button type="button" id="btnLena" class="seg-btn active income">Gave Money (Lena Hai)</button>
+          <button type="button" id="btnDena" class="seg-btn expense">Took Money (Dena Hai)</button>
+        </div>
+        <div class="form-grid">
+          <div class="input-group">
+            <label>Person Name</label>
+            <input type="text" id="udharNameInput" placeholder="Enter name" />
+          </div>
+          <div class="input-group">
+            <label>Amount (INR)</label>
+            <input type="number" id="udharAmountInput" placeholder="0.00" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="input-group" style="margin-bottom: 12px;">
+          <label>Due Date / Note</label>
+          <input type="text" id="udharNoteInput" placeholder="Optional note or return date" />
+        </div>
+        <button id="saveUdharBtn" class="btn-primary">
+          <span class="btn-text">Save Khata Entry</span>
+          <span class="spinner"></span>
+        </button>
+      </section>
 
-      <div class="input-row">
-        <select id="categoryInput">
-          <option value="🍔 Khana / Chai">🍔 Khana / Chai</option>
-          <option value="🛒 Kirana / Ration">🛒 Kirana / Ration</option>
-          <option value="⛽ Petrol / Travel">⛽ Petrol / Travel</option>
-          <option value="💡 Bill / Recharge">💡 Bill / Recharge</option>
-          <option value="💰 Salary / Business">💰 Salary / Business</option>
-          <option value="📦 Other">📦 Other</option>
-        </select>
-        <input type="text" id="noteInput" placeholder="Note (Optional)" />
-      </div>
+      <ul id="udharList" class="tx-list"></ul>
+    </main>
 
-      <button id="saveEntryBtn" class="btn-primary">Save Entry ✔</button>
-    </section>
-
-    <!-- Recent Transactions List -->
-    <section class="history-section">
-      <div class="history-header">
-        <h3>Recent Hisab</h3>
-        <button id="clearAllBtn" class="link-btn danger">Clear</button>
-      </div>
-      <ul id="transactionList" class="tx-list"></ul>
-    </section>
+    <!-- TAB 3: INSIGHTS & CATEGORY BREAKDOWN -->
+    <main id="tab-analytics" class="tab-content">
+      <section class="panel-card">
+        <h3 class="card-subhead">Category-Wise Spending</h3>
+        <p class="muted-sm">Breakdown of your total recorded expenses</p>
+        <div id="categoryBreakdownList" class="breakdown-list"></div>
+      </section>
+    </main>
   </div>
 
-  <!-- AdMob Banner Space (Bottom) -->
-  <div id="ad-spacer"></div>
+  <!-- IN-BUILT MODAL: SET BUDGET -->
+  <div id="budgetModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>Set Monthly Budget</h3>
+      <p class="muted-sm">Receive an alert when spending crosses 80% of your limit.</p>
+      <div class="input-group" style="margin: 14px 0;">
+        <label>Monthly Limit (₹)</label>
+        <input type="number" id="modalBudgetInput" placeholder="e.g. 15000" inputmode="numeric" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" data-close="budgetModal">Cancel</button>
+        <button type="button" id="confirmBudgetBtn" class="btn-primary-sm">
+          <span class="btn-text">Save Limit</span>
+          <span class="spinner"></span>
+        </button>
+      </div>
+    </div>
+  </div>
 
-  <script src="app.js"></script>
-</body>
-</html>
+  <!-- IN-BUILT MODAL: REMINDER SETTINGS -->
+  <div id="reminderModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>Daily Offline Reminder</h3>
+      <p class="muted-sm">Get a daily notification on your phone even without internet.</p>
+      <div class="input-group" style="margin: 14px 0;">
+        <label>Reminder Time</label>
+        <input type="time" id="reminderTimeInput" value="21:00" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-cancel" data-close="reminderModal">Close</button>
+        <button type="button" id="saveReminderBtn" class="btn-primary-sm">
+          <span class="btn-text">Set Reminder</span>
+          <span class="spinner"></span>
