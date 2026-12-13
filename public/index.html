@@ -2,245 +2,383 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
   <title>KharchaBook Pro</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top App Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-logo">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>
+  <div id="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-wrap">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+            <path d="M16 12h.01"></path>
+            <path d="M2 10h20"></path>
           </svg>
         </div>
         <div>
-          <h1>KharchaBook</h1>
-          <span class="status-pill"><i class="dot"></i> Offline Secure</span>
+          <h1 class="brand-title">KharchaBook Pro</h1>
+          <span class="brand-sub" id="current-month-label">Offline Ledger</span>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button id="reminderSettingsBtn" class="icon-btn" title="Reminder Settings">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-open-reminder" aria-label="Daily Reminder">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
+          <span class="dot-indicator hidden" id="reminder-active-dot"></span>
         </button>
-        <button id="exportReportBtn" class="btn-secondary-sm" data-loading="Exporting...">
-          <span class="btn-text">Export</span>
-          <span class="spinner"></span>
+        <button type="button" class="icon-btn" id="btn-export-csv" aria-label="Export CSV">
+          <span class="btn-spinner hidden" id="spinner-export"></span>
+          <svg id="icon-export" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
         </button>
       </div>
     </header>
 
-    <!-- Navigation Tabs -->
-    <nav class="nav-tabs">
-      <button class="nav-tab active" data-tab="dashboard">Overview</button>
-      <button class="nav-tab" data-tab="udhar">Udhar / Len-Den</button>
-      <button class="nav-tab" data-tab="analytics">Insights</button>
-    </nav>
-
-    <!-- TAB 1: DASHBOARD / OVERVIEW -->
-    <main id="tab-dashboard" class="tab-content active">
-      <!-- Balance Summary Card -->
-      <section class="hero-card">
-        <div class="hero-top">
-          <span class="hero-label">Net Available Balance</span>
-          <span id="monthSummaryBadge" class="hero-badge">This Month</span>
-        </div>
-        <h2 id="totalBalance" class="hero-amount">₹0</h2>
-        <div class="split-row">
-          <div class="split-item">
-            <span class="split-label">Cash in Hand</span>
-            <strong id="cashBalance">₹0</strong>
+    <!-- Main Scrollable Viewport -->
+    <main class="main-content" id="main-scroll">
+      
+      <!-- TAB 1: HOME / LEDGER -->
+      <section class="tab-view active" id="tab-home">
+        <!-- Balance Overview Card -->
+        <div class="balance-card">
+          <div class="balance-top">
+            <span class="balance-label">Net Available Balance</span>
+            <span class="offline-pill">
+              <span class="status-dot"></span>Offline Ready
+            </span>
           </div>
-          <div class="divider-v"></div>
-          <div class="split-item">
-            <span class="split-label">Bank / UPI</span>
-            <strong id="upiBalance">₹0</strong>
-          </div>
-          <div class="divider-v"></div>
-          <div class="split-item">
-            <span class="split-label">Month Spent</span>
-            <strong id="monthExpenseTotal" class="text-danger-light">₹0</strong>
-          </div>
-        </div>
-      </section>
-
-      <!-- Monthly Budget Card -->
-      <section class="panel-card">
-        <div class="panel-header">
-          <div>
-            <span class="panel-title">Monthly Spending Limit</span>
-            <div class="budget-numbers">
-              <strong id="spentOfBudget">₹0</strong> <span class="muted">of</span> <strong id="budgetText">Not Set</strong>
+          <div class="balance-amount" id="net-balance">₹0.00</div>
+          <div class="balance-split">
+            <div class="split-box">
+              <span class="split-title">Cash in Hand</span>
+              <span class="split-val" id="cash-balance">₹0</span>
+            </div>
+            <div class="split-divider"></div>
+            <div class="split-box">
+              <span class="split-title">UPI / Bank</span>
+              <span class="split-val" id="upi-balance">₹0</span>
             </div>
           </div>
-          <button id="openBudgetModalBtn" class="btn-link">Configure</button>
-        </div>
-        <div class="progress-track">
-          <div id="budgetProgress" class="progress-bar-fill"></div>
-        </div>
-        <div id="budgetWarningBanner" class="inline-banner hidden"></div>
-      </section>
-
-      <!-- Quick Transaction Entry -->
-      <section class="panel-card">
-        <div class="segmented-control">
-          <button type="button" id="btnExpense" class="seg-btn active expense">Expense (-)</button>
-          <button type="button" id="btnIncome" class="seg-btn income">Income (+)</button>
-        </div>
-
-        <div class="form-grid">
-          <div class="input-group">
-            <label>Amount (INR)</label>
-            <input type="number" id="amountInput" placeholder="0.00" inputmode="decimal" />
-          </div>
-          <div class="input-group">
-            <label>Payment Mode</label>
-            <select id="modeInput">
-              <option value="UPI">UPI / Online</option>
-              <option value="Cash">Cash</option>
-              <option value="Card">Debit / Credit Card</option>
-            </select>
+          <div class="flow-row">
+            <div class="flow-item income">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="17 11 12 6 7 11"></polyline>
+                <line x1="12" y1="18" x2="12" y2="6"></line>
+              </svg>
+              <span>In: <strong id="total-income">₹0</strong></span>
+            </div>
+            <div class="flow-item expense">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4">
+                <polyline points="7 13 12 18 17 13"></polyline>
+                <line x1="12" y1="6" x2="12" y2="18"></line>
+              </svg>
+              <span>Out: <strong id="total-expense">₹0</strong></span>
+            </div>
           </div>
         </div>
 
-        <div class="form-grid">
-          <div class="input-group">
-            <label>Category</label>
-            <select id="categoryInput">
-              <option value="Food & Dining">Food & Dining</option>
-              <option value="Groceries & Ration">Groceries & Ration</option>
-              <option value="Fuel & Travel">Fuel & Travel</option>
-              <option value="Bills & Recharge">Bills & Recharge</option>
-              <option value="Shopping">Shopping</option>
-              <option value="Medical & Health">Medical & Health</option>
-              <option value="Rent & EMI">Rent & EMI</option>
-              <option value="Salary & Business">Salary & Business</option>
-              <option value="Other">Other</option>
-            </select>
+        <!-- Monthly Budget Meter -->
+        <div class="card budget-card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Monthly Expense Budget</h2>
+              <p class="card-meta" id="budget-summary-text">Spent ₹0 of ₹0</p>
+            </div>
+            <button type="button" class="btn-outline-sm" id="btn-open-budget">Set Limit</button>
           </div>
-          <div class="input-group">
-            <label>Description / Note</label>
-            <input type="text" id="noteInput" placeholder="e.g. Milk, Petrol, Lunch" />
+          <div class="progress-track">
+            <div class="progress-fill" id="budget-progress-bar" style="width: 0%;"></div>
+          </div>
+          <div class="budget-foot">
+            <span id="budget-percent-label">0% used</span>
+            <span id="budget-alert-badge" class="badge-warn hidden">80%+ Limit Alert</span>
           </div>
         </div>
 
-        <button id="saveEntryBtn" class="btn-primary">
-          <span class="btn-text">Record Transaction</span>
-          <span class="spinner"></span>
-        </button>
-      </section>
+        <!-- Quick Add Entry Form -->
+        <div class="card entry-card">
+          <div class="type-toggle" role="tablist">
+            <button type="button" class="type-btn active expense-mode" data-entry-type="expense" id="type-expense">Expense (-)</button>
+            <button type="button" class="type-btn income-mode" data-entry-type="income" id="type-income">Income (+)</button>
+          </div>
 
-      <!-- Search & Filter Bar -->
-      <section class="history-wrapper">
-        <div class="section-header">
-          <h3>Transaction History</h3>
-          <button id="clearAllBtn" class="btn-link text-danger">Reset All</button>
+          <form id="transaction-form" novalidate>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="tx-amount">Amount (₹)</label>
+                <input type="number" id="tx-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+              <div class="form-group">
+                <label for="tx-mode">Payment Mode</label>
+                <select id="tx-mode">
+                  <option value="UPI">UPI / Online</option>
+                  <option value="Cash">Cash</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="tx-category">Category</label>
+                <select id="tx-category">
+                  <option value="Food & Tea">Food & Tea</option>
+                  <option value="Groceries">Groceries</option>
+                  <option value="Travel & Fuel">Travel & Fuel</option>
+                  <option value="Bills & Recharge">Bills & Recharge</option>
+                  <option value="Shopping">Shopping</option>
+                  <option value="Medical">Medical</option>
+                  <option value="Education">Education</option>
+                  <option value="Salary / Pocket Money">Salary / Pocket Money</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tx-date">Date</label>
+                <input type="date" id="tx-date" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="tx-note">Note (Optional)</label>
+              <input type="text" id="tx-note" maxlength="60" placeholder="e.g., Lunch, Auto fare, Hostel rent" />
+            </div>
+
+            <button type="submit" class="btn-primary-full" id="btn-save-tx">
+              <span class="btn-spinner hidden" id="spinner-save-tx"></span>
+              <span id="label-save-tx">Save Transaction</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Transaction History -->
+        <div class="section-head">
+          <h2 class="section-title">Transaction History</h2>
+          <span class="count-pill" id="tx-count-pill">0</span>
         </div>
 
         <div class="filter-bar">
-          <input type="text" id="searchInput" placeholder="Search note or category..." />
-          <select id="filterModeSelect">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="search-tx" placeholder="Search note or category..." />
+          </div>
+          <select id="filter-mode" aria-label="Filter by payment mode">
             <option value="ALL">All Modes</option>
             <option value="UPI">UPI</option>
             <option value="Cash">Cash</option>
-            <option value="Card">Card</option>
           </select>
         </div>
 
-        <ul id="transactionList" class="tx-list"></ul>
-        <div id="emptyTxState" class="empty-state hidden">
-          <p>No transactions recorded yet.</p>
-          <small>Add your first income or expense above.</small>
-        </div>
+        <div id="transaction-list" class="item-list"></div>
       </section>
-    </main>
 
-    <!-- TAB 2: UDHAR / LEN-DEN LEDGER -->
-    <main id="tab-udhar" class="tab-content">
-      <div class="udhar-summary">
-        <div class="u-card receive">
-          <span>You Will Get (Lena)</span>
-          <strong id="totalToReceive">₹0</strong>
-        </div>
-        <div class="u-card give">
-          <span>You Will Give (Dena)</span>
-          <strong id="totalToGive">₹0</strong>
-        </div>
-      </div>
-
-      <section class="panel-card">
-        <h4 class="card-subhead">Add Person Entry</h4>
-        <div class="segmented-control">
-          <button type="button" id="btnLena" class="seg-btn active income">Gave Money (Lena Hai)</button>
-          <button type="button" id="btnDena" class="seg-btn expense">Took Money (Dena Hai)</button>
-        </div>
-        <div class="form-grid">
-          <div class="input-group">
-            <label>Person Name</label>
-            <input type="text" id="udharNameInput" placeholder="Enter name" />
+      <!-- TAB 2: UDHAR / LEN-DEN KHATA -->
+      <section class="tab-view" id="tab-khata">
+        <div class="khata-summary-grid">
+          <div class="khata-stat lena">
+            <span class="stat-label">You Will Get (Lena)</span>
+            <span class="stat-value" id="total-lena">₹0</span>
           </div>
-          <div class="input-group">
-            <label>Amount (INR)</label>
-            <input type="number" id="udharAmountInput" placeholder="0.00" inputmode="decimal" />
+          <div class="khata-stat dena">
+            <span class="stat-label">You Will Give (Dena)</span>
+            <span class="stat-value" id="total-dena">₹0</span>
           </div>
         </div>
-        <div class="input-group" style="margin-bottom: 12px;">
-          <label>Due Date / Note</label>
-          <input type="text" id="udharNoteInput" placeholder="Optional note or return date" />
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 12px;">Add Udhar / Len-Den Entry</h2>
+          <form id="khata-form" novalidate>
+            <div class="type-toggle" style="margin-bottom: 12px;">
+              <button type="button" class="type-btn active income-mode" data-khata-type="lena" id="khata-type-lena">Lena (To Receive)</button>
+              <button type="button" class="type-btn expense-mode" data-khata-type="dena" id="khata-type-dena">Dena (To Pay)</button>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="khata-person">Person Name</label>
+                <input type="text" id="khata-person" maxlength="40" placeholder="Enter name" required />
+              </div>
+              <div class="form-group">
+                <label for="khata-amount">Amount (₹)</label>
+                <input type="number" id="khata-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="khata-date">Date</label>
+                <input type="date" id="khata-date" required />
+              </div>
+              <div class="form-group">
+                <label for="khata-note">Reason / Note</label>
+                <input type="text" id="khata-note" maxlength="50" placeholder="e.g., Mess bill, Ticket" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary-full" id="btn-save-khata">
+              <span class="btn-spinner hidden" id="spinner-save-khata"></span>
+              <span>Save Khata Entry</span>
+            </button>
+          </form>
         </div>
-        <button id="saveUdharBtn" class="btn-primary">
-          <span class="btn-text">Save Khata Entry</span>
-          <span class="spinner"></span>
-        </button>
+
+        <div class="section-head">
+          <h2 class="section-title">Pending Khata Records</h2>
+          <span class="count-pill" id="khata-count-pill">0</span>
+        </div>
+        <div id="khata-list" class="item-list"></div>
       </section>
 
-      <ul id="udharList" class="tx-list"></ul>
+      <!-- TAB 3: INSIGHTS -->
+      <section class="tab-view" id="tab-insights">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Category-wise Spending</h2>
+              <p class="card-meta">Current month expense breakdown</p>
+            </div>
+            <span class="badge-neutral" id="insights-total-badge">₹0</span>
+          </div>
+          <div id="category-breakdown-list" class="breakdown-list"></div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 10px;">Payment Mode Ratio</h2>
+          <div class="mode-stats-wrap" id="mode-ratio-wrap">
+            <div class="mode-stat-row">
+              <span>UPI / Digital Spend</span>
+              <strong id="insight-upi-spend">₹0 (0%)</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill upi-bar" id="insight-upi-bar" style="width: 0%;"></div>
+            </div>
+            <div class="mode-stat-row" style="margin-top: 12px;">
+              <span>Cash Spend</span>
+              <strong id="insight-cash-spend">₹0 (0%)</strong>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill cash-bar" id="insight-cash-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </main>
 
-    <!-- TAB 3: INSIGHTS & CATEGORY BREAKDOWN -->
-    <main id="tab-analytics" class="tab-content">
-      <section class="panel-card">
-        <h3 class="card-subhead">Category-Wise Spending</h3>
-        <p class="muted-sm">Breakdown of your total recorded expenses</p>
-        <div id="categoryBreakdownList" class="breakdown-list"></div>
-      </section>
-    </main>
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-btn active" data-target="tab-home">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Ledger</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="tab-khata">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
+        <span>Udhar Khata</span>
+      </button>
+      <button type="button" class="nav-btn" data-target="tab-insights">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        <span>Insights</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- IN-BUILT MODAL: SET BUDGET -->
-  <div id="budgetModal" class="modal-backdrop hidden">
+  <!-- MODAL: Monthly Budget -->
+  <div class="modal-backdrop hidden" id="modal-budget" role="dialog" aria-modal="true">
     <div class="modal-box">
-      <h3>Set Monthly Budget</h3>
-      <p class="muted-sm">Receive an alert when spending crosses 80% of your limit.</p>
-      <div class="input-group" style="margin: 14px 0;">
-        <label>Monthly Limit (₹)</label>
-        <input type="number" id="modalBudgetInput" placeholder="e.g. 15000" inputmode="numeric" />
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" data-close="budgetModal">Cancel</button>
-        <button type="button" id="confirmBudgetBtn" class="btn-primary-sm">
-          <span class="btn-text">Save Limit</span>
-          <span class="spinner"></span>
+      <div class="modal-head">
+        <h3>Set Monthly Expense Budget</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-budget" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
+      </div>
+      <form id="budget-form">
+        <div class="form-group">
+          <label for="input-budget-limit">Monthly Limit (₹)</label>
+          <input type="number" id="input-budget-limit" inputmode="decimal" min="0" step="100" placeholder="e.g., 10000" required />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" data-close-modal="modal-budget">Cancel</button>
+          <button type="submit" class="btn-primary" id="btn-save-budget">
+            <span class="btn-spinner hidden" id="spinner-save-budget"></span>
+            <span>Save Budget</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Daily Reminder -->
+  <div class="modal-backdrop hidden" id="modal-reminder" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Offline Daily Reminder</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-reminder" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="reminder-form">
+        <div class="form-group">
+          <label for="input-reminder-time">Reminder Time (Daily)</label>
+          <input type="time" id="input-reminder-time" value="21:00" required />
+        </div>
+        <p class="modal-note">Works 100% offline on Android to remind you to log daily expenses.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-danger-outline" id="btn-disable-reminder">Turn Off</button>
+          <button type="submit" class="btn-primary" id="btn-save-reminder">
+            <span class="btn-spinner hidden" id="spinner-save-reminder"></span>
+            <span>Set Reminder</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Custom Confirmation -->
+  <div class="modal-backdrop hidden" id="modal-confirm" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="confirm-title">Confirm Action</h3>
+      </div>
+      <p class="confirm-msg" id="confirm-message">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="btn-confirm-cancel">Cancel</button>
+        <button type="button" class="btn-danger" id="btn-confirm-ok">Confirm</button>
       </div>
     </div>
   </div>
 
-  <!-- IN-BUILT MODAL: REMINDER SETTINGS -->
-  <div id="reminderModal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3>Daily Offline Reminder</h3>
-      <p class="muted-sm">Get a daily notification on your phone even without internet.</p>
-      <div class="input-group" style="margin: 14px 0;">
-        <label>Reminder Time</label>
-        <input type="time" id="reminderTimeInput" value="21:00" />
-      </div>
-      <div class="modal-actions">
-        <button type="button" class="btn-cancel" data-close="reminderModal">Close</button>
-        <button type="button" id="saveReminderBtn" class="btn-primary-sm">
-          <span class="btn-text">Set Reminder</span>
-          <span class="spinner"></span>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
