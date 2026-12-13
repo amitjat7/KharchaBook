@@ -1,18 +1,19 @@
-name: Build APK and AAB V2
+name: Build KharchaBook Pro Android
 
 on:
   push:
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
-  build:
+  build-android:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -23,34 +24,57 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Prepare Web Files & Install Capacitor
-        run: |
-          mkdir -p www_build
-          cp -f *.html *.css *.js www_build/ 2>/dev/null || true
-          cp -rf public/* www_build/ 2>/dev/null || true
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/local-notifications@6 @capacitor-community/admob@6 --legacy-peer-deps
+      - name: Install Dependencies
+        run: npm install
 
-      - name: Setup Capacitor Android & AdMob ID
+      - name: Initialize Capacitor Android Project
         run: |
-          npx cap init "KharchaBook" "com.mysathi.kharchabook" --web-dir=www_build
+          npx cap init "KharchaBook Pro" "com.kharchabook.pro" --web-dir=public
           npx cap add android
-          npx cap sync android
-          sed -i 's|</application>|<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-3940256099942544~3347511713"/></application>|g' android/app/src/main/AndroidManifest.xml
 
-      - name: Build Debug APK
+      - name: Configure AndroidManifest Permissions & AdMob Test App ID
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          python3 -c '
+          with open("android/app/src/main/AndroidManifest.xml", "r") as f:
+              content = f.read()
+
+          perms = """    <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+          """
+          if "android.permission.POST_NOTIFICATIONS" not in content:
+              content = content.replace("<application", perms + "\n    <application", 1)
+
+          admob_meta = """        <meta-data
+                  android:name="com.google.android.gms.ads.APPLICATION_ID"
+                  android:value="ca-app-pub-3940256099942544~3347511713"/>
+          """
+          if "com.google.android.gms.ads.APPLICATION_ID" not in content:
+              content = content.replace("</application>", admob_meta + "\n    </application>", 1)
+
+          with open("android/app/src/main/AndroidManifest.xml", "w") as f:
+              f.write(content)
+          '
+
+      - name: Sync Web Assets to Android
+        run: npx cap sync android
+
+      - name: Build Debug APK and Release AAB
         run: |
           cd android
-          ./gradlew assembleDebug
+          chmod +x gradlew
+          ./gradlew assembleDebug bundleRelease
 
-      - name: Build Release AAB
-        run: |
-          cd android
-          ./gradlew bundleRelease
-
-      - name: Upload APK and AAB
+      - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: KharchaBook-App-Files
-          path: |
-            android/app/build/outputs/apk/debug/app-debug.apk
-            android/app/build/outputs/bundle/release/app-release.aab
+          name: KharchaBook-Pro-Debug-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Upload Release AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KharchaBook-Pro-Release-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
