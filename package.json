@@ -1,7 +1,7 @@
 {
   "name": "kharchabook-pro",
   "version": "1.0.0",
-  "description": "100% Offline Expense Tracker & Udhar Khata for Android",
+  "description": "100% Offline Expense Tracker & Udhar Khata for All Android Devices",
   "main": "public/index.html",
   "scripts": {
     "build": "echo 'Static web assets ready'"
