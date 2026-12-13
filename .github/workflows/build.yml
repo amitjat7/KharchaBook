@@ -35,9 +35,9 @@ jobs:
       - name: Configure Universal Android SDK Versions (Android 6.0 to Latest)
         run: |
           python3 -c '
+          import re
           with open("android/variables.gradle", "r") as f:
               v = f.read()
-          import re
           v = re.sub(r"minSdkVersion\s*=\s*\d+", "minSdkVersion = 23", v)
           v = re.sub(r"compileSdkVersion\s*=\s*\d+", "compileSdkVersion = 35", v)
           v = re.sub(r"targetSdkVersion\s*=\s*\d+", "targetSdkVersion = 35", v)
@@ -58,6 +58,8 @@ jobs:
               <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
               <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
               <uses-permission android:name="android.permission.VIBRATE" />
+              <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+              <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />
           """
           if "android.permission.POST_NOTIFICATIONS" not in content:
               content = content.replace("<application", perms + "\n    <application", 1)
