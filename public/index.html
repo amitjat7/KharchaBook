@@ -45,7 +45,7 @@
 
     <!-- Main Scrollable Viewport -->
     <main class="main-content" id="main-scroll">
-      
+
       <!-- TAB 1: HOME / LEDGER -->
       <section class="tab-view active" id="tab-home">
         <!-- Balance Overview Card -->
@@ -56,7 +56,7 @@
               <span class="status-dot"></span>Offline Ready
             </span>
           </div>
-          <div class="balance-amount" id="net-balance">₹0.00</div>
+          <div class="balance-amount" id="net-balance">₹0</div>
           <div class="balance-split">
             <div class="split-box">
               <span class="split-title">Cash in Hand</span>
@@ -115,7 +115,7 @@
             <div class="form-grid-2">
               <div class="form-group">
                 <label for="tx-amount">Amount (₹)</label>
-                <input type="number" id="tx-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+                <input type="number" id="tx-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" />
               </div>
               <div class="form-group">
                 <label for="tx-mode">Payment Mode</label>
@@ -143,7 +143,7 @@
               </div>
               <div class="form-group">
                 <label for="tx-date">Date</label>
-                <input type="date" id="tx-date" required />
+                <input type="date" id="tx-date" />
               </div>
             </div>
 
@@ -152,7 +152,7 @@
               <input type="text" id="tx-note" maxlength="60" placeholder="e.g., Lunch, Auto fare, Hostel rent" />
             </div>
 
-            <button type="submit" class="btn-primary-full" id="btn-save-tx">
+            <button type="button" class="btn-primary-full" id="btn-save-tx">
               <span class="btn-spinner hidden" id="spinner-save-tx"></span>
               <span id="label-save-tx">Save Transaction</span>
             </button>
@@ -207,18 +207,18 @@
             <div class="form-grid-2">
               <div class="form-group">
                 <label for="khata-person">Person Name</label>
-                <input type="text" id="khata-person" maxlength="40" placeholder="Enter name" required />
+                <input type="text" id="khata-person" maxlength="40" placeholder="Enter name" />
               </div>
               <div class="form-group">
                 <label for="khata-amount">Amount (₹)</label>
-                <input type="number" id="khata-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required />
+                <input type="number" id="khata-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" />
               </div>
             </div>
 
             <div class="form-grid-2">
               <div class="form-group">
                 <label for="khata-date">Date</label>
-                <input type="date" id="khata-date" required />
+                <input type="date" id="khata-date" />
               </div>
               <div class="form-group">
                 <label for="khata-note">Reason / Note</label>
@@ -226,7 +226,7 @@
               </div>
             </div>
 
-            <button type="submit" class="btn-primary-full" id="btn-save-khata">
+            <button type="button" class="btn-primary-full" id="btn-save-khata">
               <span class="btn-spinner hidden" id="spinner-save-khata"></span>
               <span>Save Khata Entry</span>
             </button>
@@ -317,19 +317,17 @@
           </svg>
         </button>
       </div>
-      <form id="budget-form">
-        <div class="form-group">
-          <label for="input-budget-limit">Monthly Limit (₹)</label>
-          <input type="number" id="input-budget-limit" inputmode="decimal" min="0" step="100" placeholder="e.g., 10000" required />
-        </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-secondary" data-close-modal="modal-budget">Cancel</button>
-          <button type="submit" class="btn-primary" id="btn-save-budget">
-            <span class="btn-spinner hidden" id="spinner-save-budget"></span>
-            <span>Save Budget</span>
-          </button>
-        </div>
-      </form>
+      <div class="form-group">
+        <label for="input-budget-limit">Monthly Limit (₹)</label>
+        <input type="number" id="input-budget-limit" inputmode="decimal" min="0" step="100" placeholder="e.g., 10000" />
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" data-close-modal="modal-budget">Cancel</button>
+        <button type="button" class="btn-primary" id="btn-save-budget">
+          <span class="btn-spinner hidden" id="spinner-save-budget"></span>
+          <span>Save Budget</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -345,20 +343,18 @@
           </svg>
         </button>
       </div>
-      <form id="reminder-form">
-        <div class="form-group">
-          <label for="input-reminder-time">Reminder Time (Daily)</label>
-          <input type="time" id="input-reminder-time" value="21:00" required />
-        </div>
-        <p class="modal-note">Works 100% offline on Android to remind you to log daily expenses.</p>
-        <div class="modal-actions">
-          <button type="button" class="btn-danger-outline" id="btn-disable-reminder">Turn Off</button>
-          <button type="submit" class="btn-primary" id="btn-save-reminder">
-            <span class="btn-spinner hidden" id="spinner-save-reminder"></span>
-            <span>Set Reminder</span>
-          </button>
-        </div>
-      </form>
+      <div class="form-group">
+        <label for="input-reminder-time">Reminder Time (Daily)</label>
+        <input type="time" id="input-reminder-time" value="21:00" />
+      </div>
+      <p class="modal-note">Works 100% offline on Android to remind you to log daily expenses.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn-danger-outline" id="btn-disable-reminder">Turn Off</button>
+        <button type="button" class="btn-primary" id="btn-save-reminder">
+          <span class="btn-spinner hidden" id="spinner-save-reminder"></span>
+          <span>Set Reminder</span>
+        </button>
+      </div>
     </div>
   </div>
 
