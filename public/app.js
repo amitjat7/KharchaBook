@@ -12,8 +12,12 @@
     AD_COUNTER: "kb_pro_ad_counter_v1"
   };
 
+  // Replace with your support email before Play Store launch
+  var SUPPORT_EMAIL = "support@kharchabook.app";
+  var APP_VERSION = "1.2.0";
   var NOTIF_CHANNEL_ID = "kharchabook_exact_alerts";
 
+  // Replace with your real AdMob Ad Unit IDs before Play Store production release
   var ADMOB_CONFIG = {
     BANNER_ID: "ca-app-pub-3940256099942544/6300978111",
     INTERSTITIAL_ID: "ca-app-pub-3940256099942544/1033173712"
@@ -52,6 +56,8 @@
       payment_ratio: "Payment Mode Ratio",
       upi_spend: "UPI / Digital Spend",
       cash_spend: "Cash Spend",
+      about_ads_title: "Offline Privacy & Ads Info",
+      ad_disclosure_text: "Your ledger, budget, and Khata entries stay offline on your device. Non-intrusive ads appear only at the bottom bar when internet is connected, without blocking app controls.",
       nav_ledger: "Ledger",
       nav_khata: "Udhar Khata",
       nav_insights: "Insights",
@@ -61,21 +67,32 @@
       export_sub: "Saves directly to Documents/KharchaBook and opens Share/Save options.",
       export_pdf_btn: "Export PDF Statement (.pdf)",
       export_csv_btn: "Export Excel / CSV (.csv)",
-      profile_title: "Account & Offline Backup",
+      profile_title: "Account & Settings",
       your_name: "Your Name (For Offline Notifications)",
       account_mode: "Account Mode",
       instant_alerts: "Instant Activity Notifications",
-      backup_heading: "Full Account Backup & Restore (Works After Reinstall)",
+      backup_heading: "Full Account Backup & Restore",
       download_backup: "Save Backup",
       restore_backup: "Restore File",
       backup_hint: "Saves to Documents/KharchaBook & Share menu. Select that .json file anytime to restore all records.",
+      support_heading: "Support & Policy",
+      feedback_btn: "Contact & Feedback",
+      privacy_btn: "Privacy Policy",
+      reset_btn: "Reset Data",
       close_btn: "Close",
-      save_profile: "Save Profile",
+      save_profile: "Save",
+      feedback_title: "Contact & Submit Feedback",
+      fb_type_label: "Feedback Type",
+      fb_msg_label: "Your Message",
+      fb_privacy_note: "Opens your Email or Share app so you stay in full control of sending. No hidden background tracking.",
+      fb_send_email: "Submit via Email App",
+      fb_send_share: "Share / Copy Feedback",
+      privacy_title: "Privacy Policy & App Info",
       budget_modal_title: "Set Monthly Expense Budget",
       monthly_limit_label: "Monthly Limit (₹)",
       cancel_btn: "Cancel",
       save_budget: "Save Budget",
-      reminder_modal_title: "Exact Daily Offline Reminder",
+      reminder_modal_title: "Daily Offline Reminder",
       reminder_time_label: "Reminder Time (Daily)",
       turn_off_btn: "Turn Off",
       set_reminder_btn: "Set Reminder",
@@ -84,6 +101,7 @@
       toast_khata_saved: "Khata entry saved",
       toast_valid_amt: "Please enter a valid amount",
       toast_valid_name: "Please enter person's name",
+      toast_fb_empty: "Please write your message first",
       notif_exp_title: "Expense Logged",
       notif_exp_body: "spent on {cat} ({mode}). Today's total spend: {today}.",
       notif_inc_title: "Income Added",
@@ -126,6 +144,8 @@
       payment_ratio: "भुगतान माध्यम अनुपात",
       upi_spend: "UPI / ऑनलाइन खर्च",
       cash_spend: "नकद (Cash) खर्च",
+      about_ads_title: "ऑफ़लाइन प्राइवेसी और विज्ञापन जानकारी",
+      ad_disclosure_text: "आपका पूरा हिसाब, बजट और खाता डेटा केवल आपके फ़ोन में ऑफ़लाइन सुरक्षित रहता है। विज्ञापन केवल इंटरनेट चालू होने पर स्क्रीन के निचले हिस्से में बिना किसी रुकावट के दिखते हैं।",
       nav_ledger: "हिसाब",
       nav_khata: "उधार खाता",
       nav_insights: "रिपोर्ट",
@@ -135,16 +155,27 @@
       export_sub: "फ़ोन के Documents/KharchaBook फ़ोल्डर में सेव होगा और शेयर विकल्प खुलेगा।",
       export_pdf_btn: "PDF स्टेटमेंट एक्सपोर्ट करें (.pdf)",
       export_csv_btn: "Excel / CSV एक्सपोर्ट करें (.csv)",
-      profile_title: "प्रोफ़ाइल और ऑफ़लाइन बैकअप",
+      profile_title: "अकाउंट और सेटिंग्स",
       your_name: "आपका नाम (ऑफ़लाइन नोटिफिकेशन के लिए)",
       account_mode: "खाता प्रकार",
       instant_alerts: "तुरंत एक्टिविटी नोटिफिकेशन",
-      backup_heading: "पूरा अकाउंट बैकअप और रिस्टोर (ऐप दोबारा इंस्टॉल करने पर भी काम करेगा)",
+      backup_heading: "पूरा अकाउंट बैकअप और रिस्टोर",
       download_backup: "बैकअप सेव करें",
       restore_backup: "फ़ाइल रिस्टोर करें",
       backup_hint: "Documents/KharchaBook में सेव होगा। कभी भी उस .json फ़ाइल को चुनकर पूरा डेटा वापस पाएं।",
+      support_heading: "सहायता और नीति (Support & Policy)",
+      feedback_btn: "संपर्क और फ़ीडबैक",
+      privacy_btn: "प्राइवेसी पॉलिसी",
+      reset_btn: "डेटा रीसेट",
       close_btn: "बंद करें",
-      save_profile: "प्रोफ़ाइल सेव करें",
+      save_profile: "सेव करें",
+      feedback_title: "संपर्क और फ़ीडबैक भेजें",
+      fb_type_label: "फ़ीडबैक प्रकार",
+      fb_msg_label: "आपका संदेश",
+      fb_privacy_note: "यह आपके ईमेल या शेयर ऐप को खोलेगा ताकि आप स्वयं संदेश भेज सकें। कोई बैकग्राउंड ट्रैकिंग नहीं है।",
+      fb_send_email: "ईमेल ऐप से भेजें",
+      fb_send_share: "शेयर / कॉपी करें",
+      privacy_title: "प्राइवेसी पॉलिसी और ऐप जानकारी",
       budget_modal_title: "मासिक खर्च बजट सेट करें",
       monthly_limit_label: "मासिक सीमा (₹)",
       cancel_btn: "रद्द करें",
@@ -158,6 +189,7 @@
       toast_khata_saved: "खाता एंट्री सेव हो गई",
       toast_valid_amt: "कृपया सही राशि दर्ज करें",
       toast_valid_name: "कृपया व्यक्ति का नाम लिखें",
+      toast_fb_empty: "कृपया पहले अपना संदेश लिखें",
       notif_exp_title: "खर्च दर्ज हुआ",
       notif_exp_body: "{cat} ({mode}) पर खर्च हुआ। आज का कुल खर्च: {today}।",
       notif_inc_title: "आमदनी जुड़ी",
@@ -200,6 +232,8 @@
       payment_ratio: "পেমেন্ট মাধ্যম অনুপাত",
       upi_spend: "UPI / ডিজিটাল খরচ",
       cash_spend: "নগদ খরচ",
+      about_ads_title: "অফলাইন প্রাইভেসি ও বিজ্ঞাপন তথ্য",
+      ad_disclosure_text: "আপনার সব হিসাব ও খাতার তথ্য আপনার ফোনে অফলাইনে সুরক্ষিত থাকে। শুধুমাত্র ইন্টারনেট চালু থাকলে নিচের বারে বিজ্ঞাপন দেখা যায়।",
       nav_ledger: "হিসাব",
       nav_khata: "ধার খাতা",
       nav_insights: "রিপোর্ট",
@@ -209,7 +243,7 @@
       export_sub: "Documents/KharchaBook ফোল্ডারে সেভ হবে এবং শেয়ার অপশন খুলবে।",
       export_pdf_btn: "PDF স্টেটমেন্ট এক্সপোর্ট (.pdf)",
       export_csv_btn: "Excel / CSV এক্সপোর্ট (.csv)",
-      profile_title: "প্রোফাইল এবং অফলাইন ব্যাকআপ",
+      profile_title: "অ্যাকাউন্ট ও সেটিংস",
       your_name: "আপনার নাম (নোটিফিকেশনের জন্য)",
       account_mode: "অ্যাকাউন্ট মোড",
       instant_alerts: "তাৎক্ষণিক অ্যাক্টিভিটি নোটিফিকেশন",
@@ -217,8 +251,19 @@
       download_backup: "ব্যাকআপ সেভ",
       restore_backup: "ফাইল রিস্টোর",
       backup_hint: "Documents/KharchaBook-এ সেভ হবে। যেকোনো সময় .json ফাইল নির্বাচন করে ডেটা ফেরত পান।",
+      support_heading: "সাপোর্ট ও নীতি",
+      feedback_btn: "যোগাযোগ ও ফিডব্যাক",
+      privacy_btn: "প্রাইভেসি পলিসি",
+      reset_btn: "ডেটা রিসেট",
       close_btn: "বন্ধ করুন",
-      save_profile: "প্রোফাইল সেভ",
+      save_profile: "সেভ",
+      feedback_title: "যোগাযোগ ও ফিডব্যাক পাঠান",
+      fb_type_label: "ফিডব্যাক ধরন",
+      fb_msg_label: "আপনার বার্তা",
+      fb_privacy_note: "আপনার ইমেইল বা শেয়ার অ্যাপ খুলবে যাতে আপনি নিজে বার্তা পাঠাতে পারেন।",
+      fb_send_email: "ইমেইলের মাধ্যমে পাঠান",
+      fb_send_share: "শেয়ার / কপি করুন",
+      privacy_title: "প্রাইভেসি পলিসি ও অ্যাপ তথ্য",
       budget_modal_title: "মাসিক বাজেট সেট করুন",
       monthly_limit_label: "মাসিক সীমা (₹)",
       cancel_btn: "বাতিল",
@@ -232,6 +277,7 @@
       toast_khata_saved: "খাতা এন্ট্রি সেভ হয়েছে",
       toast_valid_amt: "সঠিক পরিমাণ লিখুন",
       toast_valid_name: "ব্যক্তির নাম লিখুন",
+      toast_fb_empty: "আগে আপনার বার্তা লিখুন",
       notif_exp_title: "খরচ নথিভুক্ত হয়েছে",
       notif_exp_body: "{cat} ({mode})-এ খরচ হয়েছে। আজকের মোট খরচ: {today}।",
       notif_inc_title: "আয় যোগ হয়েছে",
@@ -274,6 +320,8 @@
       payment_ratio: "पेमेंट माध्यम प्रमाण",
       upi_spend: "UPI / डिजिटल खर्च",
       cash_spend: "रोख खर्च",
+      about_ads_title: "ऑफलाइन गोपनीयता आणि जाहिरात माहिती",
+      ad_disclosure_text: "तुमचा सर्व हिशोब आणि खाते डेटा तुमच्या फोनमध्ये ऑफलाइन सुरक्षित राहतो. इंटरनेट सुरू असतानाच तळाशी जाहिराती दिसतात.",
       nav_ledger: "हिशोब",
       nav_khata: "उधार खाते",
       nav_insights: "तपशील",
@@ -283,7 +331,7 @@
       export_sub: "Documents/KharchaBook मध्ये सेव्ह होईल आणि शेअर पर्याय उघडेल.",
       export_pdf_btn: "PDF स्टेटमेंट एक्सपोर्ट (.pdf)",
       export_csv_btn: "Excel / CSV एक्सपोर्ट (.csv)",
-      profile_title: "प्रोफाइल आणि ऑफलाइन बॅकअप",
+      profile_title: "खाते आणि सेटिंग्ज",
       your_name: "तुमचे नाव (नोटिफिकेशनसाठी)",
       account_mode: "खाते प्रकार",
       instant_alerts: "त्वरित ऑफलाइन नोटिफिकेशन्स",
@@ -291,8 +339,19 @@
       download_backup: "बॅकअप सेव्ह करा",
       restore_backup: "फाइल रिस्टोअर करा",
       backup_hint: "Documents/KharchaBook मध्ये सेव्ह होईल. कधीही ती .json फाइल निवडून सर्व डेटा परत मिळवा.",
+      support_heading: "मदत आणि धोरण",
+      feedback_btn: "संपर्क आणि अभिप्राय",
+      privacy_btn: "गोपनीयता धोरण",
+      reset_btn: "डेटा रीसेट",
       close_btn: "बंद करा",
-      save_profile: "प्रोफाइल सेव्ह करा",
+      save_profile: "सेव्ह करा",
+      feedback_title: "संपर्क आणि अभिप्राय पाठवा",
+      fb_type_label: "अभिप्राय प्रकार",
+      fb_msg_label: "तुमचा संदेश",
+      fb_privacy_note: "तुमचे ईमेल किंवा शेअर ॲप उघडेल जेणेकरून तुम्ही स्वतः संदेश पाठवू शकाल.",
+      fb_send_email: "ईमेलद्वारे पाठवा",
+      fb_send_share: "शेअर / कॉपी करा",
+      privacy_title: "गोपनीयता धोरण आणि ॲप माहिती",
       budget_modal_title: "मासिक बजेट सेट करा",
       monthly_limit_label: "मासिक मर्यादा (₹)",
       cancel_btn: "रद्द करा",
@@ -306,6 +365,7 @@
       toast_khata_saved: "खाते नोंद सेव्ह झाली",
       toast_valid_amt: "कृपया योग्य रक्कम टाका",
       toast_valid_name: "कृपया व्यक्तीचे नाव टाका",
+      toast_fb_empty: "कृपया आधी संदेश लिहा",
       notif_exp_title: "खर्च नोंदवला गेला",
       notif_exp_body: "{cat} ({mode}) वर खर्च झाला. आजचा एकूण खर्च: {today}.",
       notif_inc_title: "उत्पन्न जमा झाले",
@@ -348,6 +408,8 @@
       payment_ratio: "చెల్లింపు విధాన నిష్పత్తి",
       upi_spend: "UPI / డిజిటల్ ఖర్చు",
       cash_spend: "నగదు ఖర్చు",
+      about_ads_title: "ఆఫ్‌లైన్ గోప్యత & ప్రకటనల సమాచారం",
+      ad_disclosure_text: "మీ ఖర్చులు మరియు ఖాతా వివరాలు మీ ఫోన్‌లోనే ఆఫ్‌లైన్‌లో సురక్షితంగా ఉంటాయి. ఇంటర్నెట్ ఆన్‌లో ఉన్నప్పుడు మాత్రమే దిగువన ప్రకటనలు కనిపిస్తాయి.",
       nav_ledger: "ఖర్చులు",
       nav_khata: "అప్పు ఖాతా",
       nav_insights: "విశ్లేషణ",
@@ -357,7 +419,7 @@
       export_sub: "Documents/KharchaBook లో సేవ్ అవుతుంది మరియు షేర్ ఆప్షన్ ఓపెన్ అవుతుంది.",
       export_pdf_btn: "PDF స్టేట్‌మెంట్ ఎక్స్‌పోర్ట్ (.pdf)",
       export_csv_btn: "Excel / CSV ఎక్స్‌పోర్ట్ (.csv)",
-      profile_title: "ప్రొఫైల్ & ఆఫ్‌లైన్ బ్యాకప్",
+      profile_title: "ఖాతా & సెట్టింగ్స్",
       your_name: "మీ పేరు (నోటిఫికేషన్ల కోసం)",
       account_mode: "ఖాతా రకం",
       instant_alerts: "తక్షణ ఆఫ్‌లైన్ నోటిఫికేషన్‌లు",
@@ -365,8 +427,19 @@
       download_backup: "బ్యాకప్ సేవ్",
       restore_backup: "ఫైల్ రీస్టోర్",
       backup_hint: "Documents/KharchaBook లో సేవ్ అవుతుంది. ఎప్పుడైనా .json ఫైల్ ఎంచుకుని డేటాను తిరిగి పొందండి.",
+      support_heading: "సహాయం & విధానం",
+      feedback_btn: "సంప్రదించండి & ఫీడ్‌బ్యాక్",
+      privacy_btn: "గోప్యతా విధానం",
+      reset_btn: "డేటా రీసెట్",
       close_btn: "మూసివేయండి",
-      save_profile: "ప్రొఫైల్ సేవ్",
+      save_profile: "సేవ్",
+      feedback_title: "సంప్రదించండి & ఫీడ్‌బ్యాక్ పంపండి",
+      fb_type_label: "ఫీడ్‌బ్యాక్ రకం",
+      fb_msg_label: "మీ సందేశం",
+      fb_privacy_note: "మీరు స్వయంగా పంపడానికి మీ ఇమెయిల్ లేదా షేర్ యాప్ తెరుచుకుంటుంది.",
+      fb_send_email: "ఇమెయిల్ ద్వారా పంపండి",
+      fb_send_share: "షేర్ / కాపీ చేయండి",
+      privacy_title: "గోప్యతా విధానం & యాప్ సమాచారం",
       budget_modal_title: "నెలవారీ బడ్జెట్ సెట్ చేయండి",
       monthly_limit_label: "నెలవారీ పరిమితి (₹)",
       cancel_btn: "రద్దు",
@@ -380,6 +453,7 @@
       toast_khata_saved: "ఖాతా నమోదు సేవ్ చేయబడింది",
       toast_valid_amt: "సరైన మొత్తాన్ని నమోదు చేయండి",
       toast_valid_name: "వ్యక్తి పేరు నమోదు చేయండి",
+      toast_fb_empty: "ముందుగా మీ సందేశాన్ని వ్రాయండి",
       notif_exp_title: "ఖర్చు నమోదైంది",
       notif_exp_body: "{cat} ({mode}) పై ఖర్చు అయింది. నేటి మొత్తం ఖర్చు: {today}.",
       notif_inc_title: "ఆదాయం జతచేయబడింది",
@@ -422,6 +496,8 @@
       payment_ratio: "கட்டண முறை விகிதம்",
       upi_spend: "UPI / டிஜிட்டல் செலவு",
       cash_spend: "ரொக்க செலவு",
+      about_ads_title: "ஆஃப்லைன் தனியுரிமை & விளம்பர தகவல்",
+      ad_disclosure_text: "உங்கள் கணக்கு மற்றும் கடன் விவரங்கள் உங்கள் சாதனத்தில் ஆஃப்லைனில் பாதுகாப்பாக இருக்கும். இணையம் இணைக்கப்பட்டால் மட்டுமே கீழே விளம்பரங்கள் தோன்றும்.",
       nav_ledger: "கணக்கு",
       nav_khata: "கடன் ஏடு",
       nav_insights: "புள்ளிவிவரம்",
@@ -431,7 +507,7 @@
       export_sub: "Documents/KharchaBook கோப்புறையில் சேமிக்கப்பட்டு பகிர்வு விருப்பம் திறக்கும்.",
       export_pdf_btn: "PDF அறிக்கை ஏற்றுமதி (.pdf)",
       export_csv_btn: "Excel / CSV ஏற்றுமதி (.csv)",
-      profile_title: "சுயவிவரம் & ஆஃப்லைன் காப்பு",
+      profile_title: "கணக்கு & அமைப்புகள்",
       your_name: "உங்கள் பெயர் (அறிவிப்புகளுக்கு)",
       account_mode: "கணக்கு வகை",
       instant_alerts: "உடனடி ஆஃப்லைன் அறிவிப்புகள்",
@@ -439,8 +515,19 @@
       download_backup: "காப்பு சேமி",
       restore_backup: "கோப்பை மீட்டமை",
       backup_hint: "Documents/KharchaBook-இல் சேமிக்கப்படும். எப்போது வேண்டுமானாலும் .json கோப்பைத் தேர்ந்தெடுத்து மீட்டமைக்கவும்.",
+      support_heading: "ஆதரவு & கொள்கை",
+      feedback_btn: "தொடர்பு & கருத்து",
+      privacy_btn: "தனியுரிமைக் கொள்கை",
+      reset_btn: "தரவை மீட்டமை",
       close_btn: "மூடு",
       save_profile: "சேமி",
+      feedback_title: "தொடர்பு & கருத்து அனுப்பு",
+      fb_type_label: "கருத்து வகை",
+      fb_msg_label: "உங்கள் செய்தி",
+      fb_privacy_note: "நீங்களே அனுப்ப உங்கள் மின்னஞ்சல் அல்லது பகிர்வு செயலி திறக்கும்.",
+      fb_send_email: "மின்னஞ்சல் மூலம் அனுப்பு",
+      fb_send_share: "பகிர் / நகலெடு",
+      privacy_title: "தனியுரிமைக் கொள்கை & தகவல்",
       budget_modal_title: "மாதாந்திர பட்ஜெட் அமை",
       monthly_limit_label: "மாத வரம்பு (₹)",
       cancel_btn: "ரத்து",
@@ -454,6 +541,7 @@
       toast_khata_saved: "கணக்கு சேமிக்கப்பட்டது",
       toast_valid_amt: "சரியான தொகையை உள்ளிடவும்",
       toast_valid_name: "நபரின் பெயரை உள்ளிடவும்",
+      toast_fb_empty: "முதலில் உங்கள் செய்தியை எழுதவும்",
       notif_exp_title: "செலவு பதிவு செய்யப்பட்டது",
       notif_exp_body: "{cat} ({mode}) செலவிடப்பட்டது. இன்றைய மொத்த செலவு: {today}.",
       notif_inc_title: "வருமானம் சேர்க்கப்பட்டது",
@@ -496,6 +584,8 @@
       payment_ratio: "ચુકવણી માધ્યમ ગુણોત્તર",
       upi_spend: "UPI / ડિજિટલ ખર્ચ",
       cash_spend: "રોકડ ખર્ચ",
+      about_ads_title: "ઓફલાઇન પ્રાઇવસી અને જાહેરાત માહિતી",
+      ad_disclosure_text: "તમારો બધો હિસાબ અને ખાતાનો ડેટા તમારા ફોનમાં ઓફલાઇન સુરક્ષિત રહે છે. ઇન્ટરનેટ ચાલુ હોય ત્યારે જ નીચે જાહેરાતો દેખાય છે.",
       nav_ledger: "હિસાબ",
       nav_khata: "ઉધાર ખાતું",
       nav_insights: "રિપોર્ટ",
@@ -505,7 +595,7 @@
       export_sub: "Documents/KharchaBook ફોલ્ડરમાં સેવ થશે અને શેર વિકલ્પ ખુલશે.",
       export_pdf_btn: "PDF સ્ટેટમેન્ટ એક્સપોર્ટ (.pdf)",
       export_csv_btn: "Excel / CSV એક્સપોર્ટ (.csv)",
-      profile_title: "પ્રોફાઇલ અને ઓફલાઇન બેકઅપ",
+      profile_title: "એકાઉન્ટ અને સેટિંગ્સ",
       your_name: "તમારું નામ (નોટિફિકેશન માટે)",
       account_mode: "એકાઉન્ટ પ્રકાર",
       instant_alerts: "તાત્કાલિક ઓફલાઇન નોટિફિકેશન",
@@ -513,8 +603,19 @@
       download_backup: "બેકઅપ સેવ કરો",
       restore_backup: "ફાઇલ રિસ્ટોર કરો",
       backup_hint: "Documents/KharchaBook માં સેવ થશે. ગમે ત્યારે તે .json ફાઇલ પસંદ કરીને ડેટા પાછો મેળવો.",
+      support_heading: "સપોર્ટ અને પોલિસી",
+      feedback_btn: "સંપર્ક અને ફીડબેક",
+      privacy_btn: "પ્રાઇવસી પોલિસી",
+      reset_btn: "ડેટા રીસેટ",
       close_btn: "બંધ કરો",
-      save_profile: "પ્રોફાઇલ સેવ કરો",
+      save_profile: "સેવ કરો",
+      feedback_title: "સંપર્ક અને ફીડબેક મોકલો",
+      fb_type_label: "ફીડબેક પ્રકાર",
+      fb_msg_label: "તમારો સંદેશ",
+      fb_privacy_note: "તમારી ઇમેઇલ અથવા શેર એપ ખુલશે જેથી તમે જાતે સંદેશ મોકલી શકો.",
+      fb_send_email: "ઇમેઇલ દ્વારા મોકલો",
+      fb_send_share: "શેર / કોપી કરો",
+      privacy_title: "પ્રાઇવસી પોલિસી અને એપ માહિતી",
       budget_modal_title: "માસિક બજેટ સેટ કરો",
       monthly_limit_label: "માસિક મર્યાદા (₹)",
       cancel_btn: "રદ કરો",
@@ -528,6 +629,7 @@
       toast_khata_saved: "ખાતા એન્ટ્રી સેવ થઈ ગઈ",
       toast_valid_amt: "કૃપા કરીને યોગ્ય રકમ દાખલ કરો",
       toast_valid_name: "કૃપા કરીને વ્યક્તિનું નામ લખો",
+      toast_fb_empty: "કૃપા કરીને પહેલા સંદેશ લખો",
       notif_exp_title: "ખર્ચ નોંધાયો",
       notif_exp_body: "{cat} ({mode}) પર ખર્ચ થયો. આજનો કુલ ખર્ચ: {today}.",
       notif_inc_title: "આવક ઉમેરાઈ",
@@ -570,6 +672,8 @@
       payment_ratio: "ಪಾವತಿ ವಿಧಾನ ಅನುಪಾತ",
       upi_spend: "UPI / ಡಿಜಿಟಲ್ ಖರ್ಚು",
       cash_spend: "ನಗದು ಖರ್ಚು",
+      about_ads_title: "ಆಫ್‌ಲೈನ್ ಗೌಪ್ಯತೆ ಮತ್ತು ಜಾಹೀರಾತು ಮಾಹಿತಿ",
+      ad_disclosure_text: "ನಿಮ್ಮ ಎಲ್ಲಾ ಲೆಕ್ಕ ಮತ್ತು ಖಾತೆ ವಿವರಗಳು ನಿಮ್ಮ ಫೋನಿನಲ್ಲಿ ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ. ಇಂಟರ್ನೆಟ್ ಆನ್ ಇದ್ದಾಗ ಮಾತ್ರ ಕೆಳಭಾಗದಲ್ಲಿ ಜಾಹೀರಾತುಗಳು ಕಾಣಿಸುತ್ತವೆ.",
       nav_ledger: "ಲೆಕ್ಕ",
       nav_khata: "ಸಾಲ ಖಾತೆ",
       nav_insights: "ವರದಿ",
@@ -579,7 +683,7 @@
       export_sub: "Documents/KharchaBook ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಹಂಚಿಕೆ ಆಯ್ಕೆ ತೆರೆಯುತ್ತದೆ.",
       export_pdf_btn: "PDF ಸ್ಟೇಟ್‌ಮೆಂಟ್ ರಫ್ತು (.pdf)",
       export_csv_btn: "Excel / CSV ರಫ್ತು (.csv)",
-      profile_title: "ಪ್ರೊಫೈಲ್ & ಆಫ್‌ಲೈನ್ ಬ್ಯಾಕಪ್",
+      profile_title: "ಖಾತೆ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
       your_name: "ನಿಮ್ಮ ಹೆಸರು (ಸೂಚನೆಗಳಿಗಾಗಿ)",
       account_mode: "ಖಾತೆ ಪ್ರಕಾರ",
       instant_alerts: "ತಕ್ಷಣದ ಆಫ್‌ಲೈನ್ ಸೂಚನೆಗಳು",
@@ -587,8 +691,19 @@
       download_backup: "ಬ್ಯಾಕಪ್ ಉಳಿಸಿ",
       restore_backup: "ಫೈಲ್ ಮರುಸ್ಥಾಪಿಸಿ",
       backup_hint: "Documents/KharchaBook ನಲ್ಲಿ ಉಳಿಸಲಾಗುತ್ತದೆ. ಯಾವಾಗ ಬೇಕಾದರೂ .json ಫೈಲ್ ಆಯ್ಕೆಮಾಡಿ ಡೇಟಾ ಮರಳಿ ಪಡೆಯಿರಿ.",
+      support_heading: "ಬೆಂಬಲ ಮತ್ತು ನೀತಿ",
+      feedback_btn: "ಸಂಪರ್ಕ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ",
+      privacy_btn: "ಗೌಪ್ಯತಾ ನೀತಿ",
+      reset_btn: "ಡೇಟಾ ಮರುಹೊಂದಿಸಿ",
       close_btn: "ಮುಚ್ಚಿ",
-      save_profile: "ಪ್ರೊಫೈಲ್ ಉಳಿಸಿ",
+      save_profile: "ಉಳಿಸಿ",
+      feedback_title: "ಸಂಪರ್ಕ ಮತ್ತು ಪ್ರತಿಕ್ರಿಯೆ ಕಳುಹಿಸಿ",
+      fb_type_label: "ಪ್ರತಿಕ್ರಿಯೆ ವಿಧ",
+      fb_msg_label: "ನಿಮ್ಮ ಸಂದೇಶ",
+      fb_privacy_note: "ನೀವೇ ಕಳುಹಿಸಲು ನಿಮ್ಮ ಇಮೇಲ್ ಅಥವಾ ಹಂಚಿಕೆ ಆಪ್ ತೆರೆಯುತ್ತದೆ.",
+      fb_send_email: "ಇಮೇಲ್ ಮೂಲಕ ಕಳುಹಿಸಿ",
+      fb_send_share: "ಹಂಚಿಕೊಳ್ಳಿ / ನಕಲಿಸಿ",
+      privacy_title: "ಗೌಪ್ಯತಾ ನೀತಿ ಮತ್ತು ಆಪ್ ಮಾಹಿತಿ",
       budget_modal_title: "ಮಾಸಿಕ ಬಜೆಟ್ ಹೊಂದಿಸಿ",
       monthly_limit_label: "ಮಾಸಿಕ ಮಿತಿ (₹)",
       cancel_btn: "ರದ್ದು",
@@ -602,6 +717,7 @@
       toast_khata_saved: "ಖಾತೆ ದಾಖಲೆ ಉಳಿಸಲಾಗಿದೆ",
       toast_valid_amt: "ಸರಿಯಾದ ಮೊತ್ತವನ್ನು ನಮೂದಿಸಿ",
       toast_valid_name: "ವ್ಯಕ್ತಿಯ ಹೆಸರನ್ನು ನಮೂದಿಸಿ",
+      toast_fb_empty: "ಮೊದಲು ನಿಮ್ಮ ಸಂದೇಶವನ್ನು ಬರೆಯಿರಿ",
       notif_exp_title: "ಖರ್ಚು ದಾಖಲಾಗಿದೆ",
       notif_exp_body: "{cat} ({mode}) ಗೆ ಖರ್ಚಾಗಿದೆ. ಇಂದಿನ ಒಟ್ಟು ಖರ್ಚು: {today}.",
       notif_inc_title: "ಆದಾಯ ಸೇರಿಸಲಾಗಿದೆ",
@@ -644,6 +760,8 @@
       payment_ratio: "പേയ്‌മെന്റ് രീതി അനുപാതം",
       upi_spend: "UPI / ഡിജിറ്റൽ ചെലവ്",
       cash_spend: "പണം ചെലവ്",
+      about_ads_title: "ഓഫ്‌ലൈൻ സ്വകാര്യത & പരസ്യ വിവരങ്ങൾ",
+      ad_disclosure_text: "നിങ്ങളുടെ എല്ലാ കണക്കുകളും ഖാത വിവരങ്ങളും നിങ്ങളുടെ ഫോണിൽ ഓഫ്‌ലൈനായി സുരക്ഷിതമായിരിക്കും. ഇന്റർനെറ്റ് ഓണായിരിക്കുമ്പോൾ മാത്രമേ താഴെ പരസ്യങ്ങൾ കാണിക്കുകയുള്ളൂ.",
       nav_ledger: "കണക്ക്",
       nav_khata: "കടം ഖാത",
       nav_insights: "റിപ്പോർട്ട്",
@@ -653,7 +771,7 @@
       export_sub: "Documents/KharchaBook ഫോൾഡറിൽ സേവ് ആവുകയും ഷെയർ ഓപ്ഷൻ തുറക്കുകയും ചെയ്യും.",
       export_pdf_btn: "PDF സ്റ്റേറ്റ്‌മെന്റ് എക്‌സ്‌പോർട്ട് (.pdf)",
       export_csv_btn: "Excel / CSV എക്‌സ്‌പോർട്ട് (.csv)",
-      profile_title: "പ്രൊഫൈൽ & ഓഫ്‌ലൈൻ ബാക്കപ്പ്",
+      profile_title: "അക്കൗണ്ട് & ക്രമീകരണങ്ങൾ",
       your_name: "നിങ്ങളുടെ പേര് (അറിയിപ്പുകൾക്കായി)",
       account_mode: "അക്കൗണ്ട് രീതി",
       instant_alerts: "തൽക്ഷണ ഓഫ്‌ലൈൻ അറിയിപ്പുകൾ",
@@ -661,8 +779,19 @@
       download_backup: "ബാക്കപ്പ് സേവ്",
       restore_backup: "ഫയൽ റീസ്റ്റോർ",
       backup_hint: "Documents/KharchaBook-ൽ സേവ് ആകും. എപ്പോൾ വേണമെങ്കിലും .json ഫയൽ തിരഞ്ഞെടുത്ത് ഡാറ്റ വീണ്ടെടുക്കുക.",
+      support_heading: "പിന്തുണയും നയവും",
+      feedback_btn: "ബന്ധപ്പെടുക & ഫീഡ്‌ബാക്ക്",
+      privacy_btn: "സ്വകാര്യതാ നയം",
+      reset_btn: "ഡാറ്റ റീസെറ്റ്",
       close_btn: "അടയ്ക്കുക",
-      save_profile: "സേവ് ചെയ്യുക",
+      save_profile: "സേവ്",
+      feedback_title: "ബന്ധപ്പെടുക & ഫീഡ്‌ബാക്ക് അയയ്ക്കുക",
+      fb_type_label: "ഫീഡ്‌ബാക്ക് തരം",
+      fb_msg_label: "നിങ്ങളുടെ സന്ദേശം",
+      fb_privacy_note: "നിങ്ങൾക്ക് സ്വയം അയയ്ക്കാൻ ഇമെയിൽ അല്ലെങ്കിൽ ഷെയർ ആപ്പ് തുറക്കും.",
+      fb_send_email: "ഇമെയിൽ വഴി അയയ്ക്കുക",
+      fb_send_share: "ഷെയർ / കോപ്പി",
+      privacy_title: "സ്വകാര്യതാ നയം & വിവരങ്ങൾ",
       budget_modal_title: "പ്രതിമാസ ബജറ്റ് സജ്ജമാക്കുക",
       monthly_limit_label: "പ്രതിമാസ പരിധി (₹)",
       cancel_btn: "റദ്ദാക്കുക",
@@ -676,6 +805,7 @@
       toast_khata_saved: "ഖാത രേഖ സേവ് ചെയ്തു",
       toast_valid_amt: "ശരിയായ തുക നൽകുക",
       toast_valid_name: "വ്യക്തിയുടെ പേര് നൽകുക",
+      toast_fb_empty: "ആദ്യം നിങ്ങളുടെ സന്ദേശം എഴുതുക",
       notif_exp_title: "ചെലവ് രേഖപ്പെടുത്തി",
       notif_exp_body: "{cat} ({mode}) ചെലവഴിച്ചു. ഇന്നത്തെ ആകെ ചെലവ്: {today}.",
       notif_inc_title: "വരുമാനം ചേർത്തു",
@@ -718,6 +848,8 @@
       payment_ratio: "ਭੁਗਤਾਨ ਮਾਧਿਅਮ ਅਨੁਪਾਤ",
       upi_spend: "UPI / ਡਿਜੀਟਲ ਖਰਚਾ",
       cash_spend: "ਨਕਦ ਖਰਚਾ",
+      about_ads_title: "ਆਫ਼ਲਾਈਨ ਪ੍ਰਾਈਵੇਸੀ ਅਤੇ ਇਸ਼ਤਿਹਾਰ ਜਾਣਕਾਰੀ",
+      ad_disclosure_text: "ਤੁਹਾਡਾ ਸਾਰਾ ਹਿਸਾਬ ਅਤੇ ਖਾਤਾ ਡਾਟਾ ਤੁਹਾਡੇ ਫ਼ੋਨ ਵਿੱਚ ਆਫ਼ਲਾਈਨ ਸੁਰੱਖਿਅਤ ਰਹਿੰਦਾ ਹੈ। ਇੰਟਰਨੈੱਟ ਚਾਲੂ ਹੋਣ ਤੇ ਹੀ ਹੇਠਾਂ ਇਸ਼ਤਿਹਾਰ ਦਿਖਦੇ ਹਨ।",
       nav_ledger: "ਹਿਸਾਬ",
       nav_khata: "ਉਧਾਰ ਖਾਤਾ",
       nav_insights: "ਰਿਪੋਰਟ",
@@ -727,7 +859,7 @@
       export_sub: "Documents/KharchaBook ਫੋਲਡਰ ਵਿੱਚ ਸੇਵ ਹੋਵੇਗਾ ਅਤੇ ਸ਼ੇਅਰ ਵਿਕਲਪ ਖੁੱਲ੍ਹੇਗਾ।",
       export_pdf_btn: "PDF ਸਟੇਟਮੈਂਟ ਐਕਸਪੋਰਟ (.pdf)",
       export_csv_btn: "Excel / CSV ਐਕਸਪੋਰਟ (.csv)",
-      profile_title: "ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਆਫ਼ਲਾਈਨ ਬੈਕਅੱਪ",
+      profile_title: "ਅਕਾਊਂਟ ਅਤੇ ਸੈਟਿੰਗਾਂ",
       your_name: "ਤੁਹਾਡਾ ਨਾਮ (ਨੋਟੀਫਿਕੇਸ਼ਨ ਲਈ)",
       account_mode: "ਖਾਤਾ ਕਿਸਮ",
       instant_alerts: "ਤੁਰੰਤ ਆਫ਼ਲਾਈਨ ਨੋਟੀਫਿਕੇਸ਼ਨ",
@@ -735,8 +867,19 @@
       download_backup: "ਬੈਕਅੱਪ ਸੇਵ ਕਰੋ",
       restore_backup: "ਫਾਈਲ ਰੀਸਟੋਰ ਕਰੋ",
       backup_hint: "Documents/KharchaBook ਵਿੱਚ ਸੇਵ ਹੋਵੇਗਾ। ਕਦੇ ਵੀ .json ਫਾਈਲ ਚੁਣ ਕੇ ਡਾਟਾ ਵਾਪਸ ਲਓ।",
+      support_heading: "ਸਹਾਇਤਾ ਅਤੇ ਨੀਤੀ",
+      feedback_btn: "ਸੰਪਰਕ ਅਤੇ ਫੀਡਬੈਕ",
+      privacy_btn: "ਪ੍ਰਾਈਵੇਸੀ ਨੀਤੀ",
+      reset_btn: "ਡਾਟਾ ਰੀਸੈਟ",
       close_btn: "ਬੰਦ ਕਰੋ",
-      save_profile: "ਪ੍ਰੋਫਾਈਲ ਸੇਵ ਕਰੋ",
+      save_profile: "ਸੇਵ ਕਰੋ",
+      feedback_title: "ਸੰਪਰਕ ਅਤੇ ਫੀਡਬੈਕ ਭੇਜੋ",
+      fb_type_label: "ਫੀਡਬੈਕ ਕਿਸਮ",
+      fb_msg_label: "ਤੁਹਾਡਾ ਸੁਨੇਹਾ",
+      fb_privacy_note: "ਤੁਹਾਡੀ ਈਮੇਲ ਜਾਂ ਸ਼ੇਅਰ ਐਪ ਖੁੱਲ੍ਹੇਗੀ ਤਾਂ ਜੋ ਤੁਸੀਂ ਖੁਦ ਸੁਨੇਹਾ ਭੇਜ ਸਕੋ।",
+      fb_send_email: "ਈਮੇਲ ਰਾਹੀਂ ਭੇਜੋ",
+      fb_send_share: "ਸ਼ੇਅਰ / ਕਾਪੀ ਕਰੋ",
+      privacy_title: "ਪ੍ਰਾਈਵੇਸੀ ਨੀਤੀ ਅਤੇ ਜਾਣਕਾਰੀ",
       budget_modal_title: "ਮਹੀਨਾਵਾਰ ਬਜਟ ਸੈੱਟ ਕਰੋ",
       monthly_limit_label: "ਮਹੀਨਾਵਾਰ ਸੀਮਾ (₹)",
       cancel_btn: "ਰੱਦ ਕਰੋ",
@@ -750,6 +893,7 @@
       toast_khata_saved: "ਖਾਤਾ ਐਂਟਰੀ ਸੇਵ ਹੋ ਗਈ",
       toast_valid_amt: "ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਰਕਮ ਦਰਜ ਕਰੋ",
       toast_valid_name: "ਕਿਰਪਾ ਕਰਕੇ ਵਿਅਕਤੀ ਦਾ ਨਾਮ ਲਿਖੋ",
+      toast_fb_empty: "ਕਿਰਪਾ ਕਰਕੇ ਪਹਿਲਾਂ ਆਪਣਾ ਸੁਨੇਹਾ ਲਿਖੋ",
       notif_exp_title: "ਖਰਚਾ ਦਰਜ ਹੋਇਆ",
       notif_exp_body: "{cat} ({mode}) ਤੇ ਖਰਚ ਹੋਇਆ। ਅੱਜ ਦਾ ਕੁੱਲ ਖਰਚਾ: {today}।",
       notif_inc_title: "ਆਮਦਨ ਜੁੜੀ",
@@ -783,6 +927,7 @@
 
   var confirmCallback = null;
   var initialized = false;
+  var isSavingLock = false;
 
   // ---------- Translation Helper ----------
   function t(key) {
@@ -973,7 +1118,7 @@
         await LocalNotifications.createChannel({
           id: NOTIF_CHANNEL_ID,
           name: "KharchaBook Offline Alerts",
-          description: "Exact daily reminders and instant expense notifications",
+          description: "Daily reminders and instant expense notifications",
           importance: 5,
           visibility: 1,
           vibration: true
@@ -1034,15 +1179,6 @@
         return;
       }
 
-      if (LocalNotifications.checkExactNotificationSetting && LocalNotifications.changeExactNotificationSetting) {
-        try {
-          var exactStatus = await LocalNotifications.checkExactNotificationSetting();
-          if (exactStatus && exactStatus.exact_alarm !== "granted") {
-            await LocalNotifications.changeExactNotificationSetting();
-          }
-        } catch (ex) {}
-      }
-
       await LocalNotifications.cancel({ notifications: [{ id: 1001 }] });
 
       var parts = timeStr.split(":");
@@ -1081,7 +1217,7 @@
     }
   }
 
-  // ---------- Native File Save + Share Helper (Works on All Android Versions) ----------
+  // ---------- Native File Save + Share Helper ----------
   function uint8ToBase64(uint8Arr) {
     var CHUNK = 0x8000;
     var index = 0;
@@ -1100,7 +1236,6 @@
     var Filesystem = plugins.Filesystem;
     var Share = plugins.Share;
 
-    // 1. Native Android Capacitor Path (Documents/KharchaBook + Cache Share)
     if (Filesystem) {
       var base64Data = uint8ToBase64(contentBytes);
       var savedPath = "KharchaBook/" + fileName;
@@ -1122,7 +1257,6 @@
         });
       } catch (docErr) {}
 
-      // Also write to CACHE for guaranteed Android FileProvider sharing
       try {
         var cacheWrite = await Filesystem.writeFile({
           path: fileName,
@@ -1146,7 +1280,6 @@
       }
     }
 
-    // 2. Fallback for desktop/mobile web browser testing
     try {
       var blob = new Blob([contentBytes], { type: mimeType });
       var url = URL.createObjectURL(blob);
@@ -1165,7 +1298,7 @@
     }
   }
 
-  // ---------- Pure Offline PDF Generator (Zero External Libraries) ----------
+  // ---------- Pure Offline PDF Generator ----------
   function sanitizePdfAscii(str) {
     return String(str || "")
       .replace(/₹/g, "Rs.")
@@ -1254,11 +1387,10 @@
 
     pdf += "trailer\n<< /Size " + (objects.length + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefStart + "\n%%EOF";
 
-    var encoder = new TextEncoder();
-    return encoder.encode(pdf);
+    return new TextEncoder().encode(pdf);
   }
 
-  // ---------- Export & Backup Actions ----------
+  // ---------- Export, Backup & Feedback Actions ----------
   async function handleExportCSV() {
     if (state.transactions.length === 0) {
       showToast("No transactions to export");
@@ -1307,7 +1439,7 @@
   async function handleDownloadBackup() {
     var payload = {
       app: "KharchaBook Pro",
-      version: "1.1",
+      version: APP_VERSION,
       exportedAt: new Date().toISOString(),
       lang: state.lang,
       profile: state.profile,
@@ -1383,7 +1515,80 @@
     reader.readAsText(file);
   }
 
-  // ---------- AdMob ----------
+  function buildFeedbackText() {
+    var catEl = document.getElementById("fb-category");
+    var msgEl = document.getElementById("fb-message");
+    var cat = catEl ? catEl.value : "Feedback";
+    var msg = msgEl ? msgEl.value.trim() : "";
+    if (!msg) return null;
+
+    var userLine = state.profile.name ? state.profile.name + " (" + state.profile.role + ")" : state.profile.role;
+    return {
+      subject: "KharchaBook Pro - " + cat,
+      body:
+        "Category: " + cat + "\n" +
+        "User: " + userLine + "\n" +
+        "App Version: " + APP_VERSION + " | Lang: " + state.lang.toUpperCase() + "\n\n" +
+        "Message:\n" + msg
+    };
+  }
+
+  async function handleSubmitFeedbackEmail() {
+    var fb = buildFeedbackText();
+    if (!fb) {
+      showToast(t("toast_fb_empty"));
+      return;
+    }
+    setButtonLoading("btn-submit-feedback-email", "spinner-fb-email", true);
+    await new Promise(function (r) { setTimeout(r, 150); });
+
+    var mailUrl =
+      "mailto:" + encodeURIComponent(SUPPORT_EMAIL) +
+      "?subject=" + encodeURIComponent(fb.subject) +
+      "&body=" + encodeURIComponent(fb.body);
+
+    window.location.href = mailUrl;
+    setButtonLoading("btn-submit-feedback-email", "spinner-fb-email", false);
+    document.getElementById("fb-message").value = "";
+    closeModal("modal-feedback");
+  }
+
+  async function handleSubmitFeedbackShare() {
+    var fb = buildFeedbackText();
+    if (!fb) {
+      showToast(t("toast_fb_empty"));
+      return;
+    }
+    var plugins = getCapacitorPlugins();
+    var Share = plugins.Share;
+    var fullText = fb.subject + "\n\n" + fb.body + "\n\nSupport: " + SUPPORT_EMAIL;
+
+    if (Share) {
+      try {
+        await Share.share({
+          title: fb.subject,
+          text: fullText,
+          dialogTitle: "Send Feedback"
+        });
+        document.getElementById("fb-message").value = "";
+        closeModal("modal-feedback");
+        return;
+      } catch (e) {}
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(fullText);
+        showToast("Feedback copied to clipboard");
+        document.getElementById("fb-message").value = "";
+        closeModal("modal-feedback");
+        return;
+      } catch (cErr) {}
+    }
+    showToast("Support Email: " + SUPPORT_EMAIL);
+  }
+
+  // ---------- AdMob (Online Only, Bottom Safe Placement) ----------
   async function initAdMob() {
     if (!navigator.onLine) return;
     var plugins = getCapacitorPlugins();
@@ -1739,8 +1944,9 @@
     }
   }
 
-  // ---------- Transaction & Khata Actions ----------
+  // ---------- Transaction & Khata Actions (With Double-Tap Lock) ----------
   async function handleSaveTransaction() {
+    if (isSavingLock) return;
     var amountEl = document.getElementById("tx-amount");
     var modeEl = document.getElementById("tx-mode");
     var categoryEl = document.getElementById("tx-category");
@@ -1754,6 +1960,7 @@
       return;
     }
 
+    isSavingLock = true;
     setButtonLoading("btn-save-tx", "spinner-save-tx", true);
     await new Promise(function (r) { setTimeout(r, 140); });
 
@@ -1775,6 +1982,7 @@
     amountEl.value = "";
     noteEl.value = "";
     setButtonLoading("btn-save-tx", "spinner-save-tx", false);
+    isSavingLock = false;
 
     var userNamePrefix = state.profile.name ? state.profile.name + ", " : "";
     var todaySpend = state.transactions
@@ -1829,6 +2037,7 @@
   }
 
   async function handleSaveKhata() {
+    if (isSavingLock) return;
     var personEl = document.getElementById("khata-person");
     var amountEl = document.getElementById("khata-amount");
     var dateEl = document.getElementById("khata-date");
@@ -1848,6 +2057,7 @@
       return;
     }
 
+    isSavingLock = true;
     setButtonLoading("btn-save-khata", "spinner-save-khata", true);
     await new Promise(function (r) { setTimeout(r, 140); });
 
@@ -1868,6 +2078,7 @@
     amountEl.value = "";
     noteEl.value = "";
     setButtonLoading("btn-save-khata", "spinner-save-khata", false);
+    isSavingLock = false;
     showToast(t("toast_khata_saved"));
 
     var userNamePrefix = state.profile.name ? state.profile.name + ", " : "";
@@ -1899,7 +2110,7 @@
 
     setButtonLoading("btn-save-profile", "spinner-save-profile", false);
     closeModal("modal-profile");
-    showToast("Profile updated");
+    showToast("Saved");
   }
 
   async function handleSaveBudget() {
@@ -1971,7 +2182,7 @@
         return;
       }
 
-      // Language Modal Open & Option Click
+      // Language Modal
       if (target.closest("#btn-open-lang")) {
         applyLanguageToUI();
         openModal("modal-language");
@@ -1979,8 +2190,7 @@
       }
       var langOpt = target.closest("[data-lang]");
       if (langOpt) {
-        var chosenLang = langOpt.getAttribute("data-lang");
-        setLanguage(chosenLang);
+        setLanguage(langOpt.getAttribute("data-lang"));
         closeModal("modal-language");
         showToast("Language updated");
         return;
@@ -2040,7 +2250,7 @@
         return;
       }
 
-      // Profile Modal & Backup/Restore
+      // Profile Modal, Backup, Feedback & Privacy
       if (target.closest("#btn-open-profile")) {
         document.getElementById("input-user-name").value = state.profile.name || "";
         document.getElementById("input-user-role").value = state.profile.role || "Personal";
@@ -2059,6 +2269,42 @@
       if (target.closest("#btn-restore-trigger")) {
         var fileIn = document.getElementById("input-restore-file");
         if (fileIn) fileIn.click();
+        return;
+      }
+      if (target.closest("#btn-open-feedback")) {
+        closeModal("modal-profile");
+        openModal("modal-feedback");
+        return;
+      }
+      if (target.closest("#btn-open-privacy")) {
+        closeModal("modal-profile");
+        openModal("modal-privacy");
+        return;
+      }
+      if (target.closest("#btn-submit-feedback-email")) {
+        handleSubmitFeedbackEmail();
+        return;
+      }
+      if (target.closest("#btn-submit-feedback-share")) {
+        handleSubmitFeedbackShare();
+        return;
+      }
+      if (target.closest("#btn-reset-all")) {
+        closeModal("modal-profile");
+        openConfirm(
+          "Reset All Data",
+          "This will clear all transactions, Khata entries, and budget settings on this phone. Save a backup first if needed.",
+          function () {
+            state.transactions = [];
+            state.khata = [];
+            state.budgetLimit = 0;
+            saveTransactions();
+            saveKhata();
+            localStorage.removeItem(STORAGE_KEYS.BUDGET);
+            renderAll();
+            showToast("All records cleared");
+          }
+        );
         return;
       }
 
@@ -2082,7 +2328,7 @@
         if (statusNote) {
           statusNote.textContent = state.reminderTime
             ? "Active daily offline alarm set for " + state.reminderTime + "."
-            : "Triggers exact offline system notification daily at your chosen time.";
+            : "Triggers offline system notification daily at your chosen time.";
         }
         openModal("modal-reminder");
         return;
@@ -2202,7 +2448,6 @@
     initNotificationChannel();
     initAdMob();
 
-    // Show Language Selector popup on first open
     try {
       if (!localStorage.getItem(STORAGE_KEYS.LANG_CHOSEN)) {
         setTimeout(function () {
