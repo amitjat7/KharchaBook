@@ -9,7 +9,7 @@
 </head>
 <body>
   <div id="app-shell">
-    <!-- Top Header -->
+    <!-- Top Header (Clean Borderless Icons) -->
     <header class="app-header">
       <div class="brand-wrap">
         <div class="brand-logo" aria-hidden="true">
@@ -26,28 +26,28 @@
       </div>
       <div class="header-actions">
         <button type="button" class="icon-btn" id="btn-open-lang" aria-label="Change Language">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="2" y1="12" x2="22" y2="12"></line>
             <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
           </svg>
         </button>
-        <button type="button" class="icon-btn" id="btn-open-profile" aria-label="User Profile & Backup">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="icon-btn" id="btn-open-profile" aria-label="Account & Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
         </button>
         <button type="button" class="icon-btn" id="btn-open-reminder" aria-label="Daily Reminder">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
           </svg>
           <span class="dot-indicator hidden" id="reminder-active-dot"></span>
         </button>
-        <button type="button" class="icon-btn" id="btn-open-export" aria-label="Export CSV or PDF">
+        <button type="button" class="icon-btn" id="btn-open-export" aria-label="Export Statement">
           <span class="btn-spinner hidden" id="spinner-export"></span>
-          <svg id="icon-export" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg id="icon-export" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -299,6 +299,14 @@
             </div>
           </div>
         </div>
+
+        <!-- Transparency & Ad Disclosure Box -->
+        <div class="card">
+          <h2 class="card-title" style="margin-bottom: 6px;" data-i18n="about_ads_title">Offline Privacy & Ads Info</h2>
+          <p class="card-meta" style="line-height: 1.5;" data-i18n="ad_disclosure_text">
+            Your ledger, budget, and Khata entries stay offline on your device. Non-intrusive ads appear only at the bottom bar when internet is connected, without blocking app controls.
+          </p>
+        </div>
       </section>
 
     </main>
@@ -332,7 +340,7 @@
     </nav>
   </div>
 
-  <!-- MODAL: Language Selector (Auto-opens on first launch & via header) -->
+  <!-- MODAL: Language Selector -->
   <div class="modal-backdrop hidden" id="modal-language" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
@@ -386,11 +394,11 @@
     </div>
   </div>
 
-  <!-- MODAL: User Profile & Full Offline Backup/Restore -->
+  <!-- MODAL: User Profile, Backup, Feedback & Privacy -->
   <div class="modal-backdrop hidden" id="modal-profile" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 data-i18n="profile_title">Account & Offline Backup</h3>
+        <h3 data-i18n="profile_title">Account & Settings</h3>
         <button type="button" class="modal-close" data-close-modal="modal-profile" aria-label="Close">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -398,6 +406,7 @@
           </svg>
         </button>
       </div>
+
       <div class="form-group">
         <label for="input-user-name" data-i18n="your_name">Your Name (For Offline Notifications)</label>
         <input type="text" id="input-user-name" maxlength="30" placeholder="Enter your name" />
@@ -410,13 +419,13 @@
           <option value="Shop">Shop / Small Business</option>
         </select>
       </div>
-      <div class="form-group" style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+      <div class="form-group" style="display:flex; align-items:center; justify-content:space-between; margin-top:6px;">
         <label for="toggle-instant-notif" style="margin:0;" data-i18n="instant_alerts">Instant Activity Notifications</label>
         <input type="checkbox" id="toggle-instant-notif" style="width:20px; height:20px;" checked />
       </div>
 
       <div class="backup-section">
-        <span class="backup-label" data-i18n="backup_heading">Full Account Backup & Restore (Works After Reinstall)</span>
+        <span class="backup-label" data-i18n="backup_heading">Full Account Backup & Restore</span>
         <div class="backup-btn-row">
           <button type="button" class="btn-outline-sm" id="btn-backup-json" style="flex:1;">
             <span data-i18n="download_backup">Save Backup</span>
@@ -429,12 +438,90 @@
         <p class="backup-hint" data-i18n="backup_hint">Saves to Documents/KharchaBook & Share menu. Select that .json file anytime to restore all records.</p>
       </div>
 
-      <div class="modal-actions" style="margin-top: 14px;">
-        <button type="button" class="btn-secondary" data-close-modal="modal-profile" data-i18n="close_btn">Close</button>
-        <button type="button" class="btn-primary" id="btn-save-profile">
-          <span class="btn-spinner hidden" id="spinner-save-profile"></span>
-          <span data-i18n="save_profile">Save Profile</span>
+      <!-- Support, Feedback & Privacy Links -->
+      <div class="backup-section">
+        <span class="backup-label" data-i18n="support_heading">Support & Policy</span>
+        <div class="backup-btn-row">
+          <button type="button" class="btn-outline-sm" id="btn-open-feedback" style="flex:1;" data-i18n="feedback_btn">Contact & Feedback</button>
+          <button type="button" class="btn-outline-sm" id="btn-open-privacy" style="flex:1;" data-i18n="privacy_btn">Privacy Policy</button>
+        </div>
+        <p class="backup-hint" data-i18n="ad_disclosure_text">
+          Your ledger, budget, and Khata entries stay offline on your device. Non-intrusive ads appear only at the bottom bar when internet is connected, without blocking app controls.
+        </p>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 14px; justify-content: space-between;">
+        <button type="button" class="btn-danger-outline" id="btn-reset-all" data-i18n="reset_btn">Reset Data</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-secondary" data-close-modal="modal-profile" data-i18n="close_btn">Close</button>
+          <button type="button" class="btn-primary" id="btn-save-profile">
+            <span class="btn-spinner hidden" id="spinner-save-profile"></span>
+            <span data-i18n="save_profile">Save</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Contact & Submit Feedback Form -->
+  <div class="modal-backdrop hidden" id="modal-feedback" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="feedback_title">Contact & Submit Feedback</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-feedback" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
+      </div>
+      <div class="form-group">
+        <label for="fb-category" data-i18n="fb_type_label">Feedback Type</label>
+        <select id="fb-category">
+          <option value="Suggestion / Feature Request">Suggestion / Feature Request</option>
+          <option value="Bug / Issue Report">Bug / Issue Report</option>
+          <option value="General Support">General Support</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="fb-message" data-i18n="fb_msg_label">Your Message</label>
+        <textarea id="fb-message" rows="4" maxlength="500" placeholder="Write your feedback, suggestion, or issue details..."></textarea>
+      </div>
+      <p class="backup-hint" style="margin-bottom:12px;" data-i18n="fb_privacy_note">
+        Opens your Email or Share app so you stay in full control of sending. No hidden background tracking.
+      </p>
+      <div class="export-choice-col">
+        <button type="button" class="btn-primary-full" id="btn-submit-feedback-email">
+          <span class="btn-spinner hidden" id="spinner-fb-email"></span>
+          <span data-i18n="fb_send_email">Submit via Email App</span>
+        </button>
+        <button type="button" class="btn-secondary" id="btn-submit-feedback-share" style="width:100%;" data-i18n="fb_send_share">
+          Share / Copy Feedback
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Privacy Policy & App Info -->
+  <div class="modal-backdrop hidden" id="modal-privacy" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 data-i18n="privacy_title">Privacy Policy & App Info</h3>
+        <button type="button" class="modal-close" data-close-modal="modal-privacy" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="privacy-body">
+        <p><strong>1. Local Offline Storage:</strong> All your financial records, transactions, budgets, and Udhar Khata entries are stored locally on your device. We do not upload your personal financial data to any external server.</p>
+        <p><strong>2. Advertisements (Google AdMob):</strong> To keep KharchaBook Pro free, non-intrusive ads are displayed only at the bottom screen edge when your device is connected to the internet. Ads never interrupt active typing or button taps.</p>
+        <p><strong>3. Notifications & Files:</strong> Notification permissions are used solely for your offline daily reminders and instant expense summaries. Exported CSV, PDF, and JSON backups are saved directly to your device's Documents folder.</p>
+        <p><strong>4. Contact Support:</strong> For queries or data assistance, use the Contact & Feedback form inside Account & Settings.</p>
+      </div>
+      <div class="modal-actions" style="margin-top:14px;">
+        <button type="button" class="btn-primary" data-close-modal="modal-privacy" data-i18n="close_btn">Close</button>
       </div>
     </div>
   </div>
@@ -469,7 +556,7 @@
   <div class="modal-backdrop hidden" id="modal-reminder" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div class="modal-head">
-        <h3 data-i18n="reminder_modal_title">Exact Daily Offline Reminder</h3>
+        <h3 data-i18n="reminder_modal_title">Daily Offline Reminder</h3>
         <button type="button" class="modal-close" data-close-modal="modal-reminder" aria-label="Close">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -481,7 +568,7 @@
         <label for="input-reminder-time" data-i18n="reminder_time_label">Reminder Time (Daily)</label>
         <input type="time" id="input-reminder-time" value="21:00" />
       </div>
-      <p class="modal-note" id="reminder-status-note">Triggers exact offline system notification daily at your chosen time.</p>
+      <p class="modal-note" id="reminder-status-note">Triggers offline system notification daily at your chosen time.</p>
       <div class="modal-actions">
         <button type="button" class="btn-danger-outline" id="btn-disable-reminder" data-i18n="turn_off_btn">Turn Off</button>
         <button type="button" class="btn-primary" id="btn-save-reminder">
