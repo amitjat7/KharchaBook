@@ -100,17 +100,18 @@ html, body {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   flex-shrink: 0;
 }
 
+/* Borderless Clean Icons in Top Bar */
 .icon-btn {
   position: relative;
   width: 36px;
   height: 36px;
-  border-radius: 9px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  border: none;
+  background: transparent;
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -120,13 +121,13 @@ html, body {
 }
 
 .icon-btn:active {
-  background: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .dot-indicator {
   position: absolute;
-  top: 5px;
-  right: 5px;
+  top: 7px;
+  right: 7px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -440,19 +441,35 @@ input[type="number"],
 input[type="date"],
 input[type="time"],
 input[type="search"],
-select {
+select,
+textarea {
   width: 100%;
-  height: 42px;
   padding: 0 11px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: #ffffff;
   color: var(--text-main);
   font-size: 14px;
+  font-family: inherit;
   outline: none;
 }
 
-input:focus, select:focus {
+input[type="text"],
+input[type="number"],
+input[type="date"],
+input[type="time"],
+input[type="search"],
+select {
+  height: 42px;
+}
+
+textarea {
+  padding: 10px 11px;
+  resize: vertical;
+  min-height: 84px;
+}
+
+input:focus, select:focus, textarea:focus {
   border-color: var(--primary-accent);
 }
 
@@ -467,7 +484,7 @@ input:focus, select:focus {
   gap: 8px;
   cursor: pointer;
   border: 1px solid transparent;
-  padding: 0 16px;
+  padding: 0 14px;
   touch-action: manipulation;
 }
 
@@ -878,9 +895,9 @@ input:focus, select:focus {
   gap: 10px;
 }
 
-/* Backup Section */
+/* Backup & Support Section */
 .backup-section {
-  margin-top: 14px;
+  margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--border);
 }
@@ -902,6 +919,16 @@ input:focus, select:focus {
   font-size: 11px;
   color: var(--text-muted);
   margin-top: 7px;
+  line-height: 1.45;
+}
+
+.privacy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-main);
+  line-height: 1.5;
 }
 
 /* Toasts - Plain Clean Box */
